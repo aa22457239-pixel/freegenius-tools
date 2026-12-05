@@ -1,216 +1,33 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>كاميرا Free Genius Tools</title>
-  <style>
-    :root{color-scheme:dark;--bg:#101827;--panel:#192538;--line:#304158;--text:#f4f7fb;--muted:#aab8ca;--accent:#5ee0b5}
-    *{box-sizing:border-box}
-    body{margin:0;padding:20px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-    main{max-width:850px;margin:auto}
-    h1{font-size:clamp(1.5rem,5vw,2.2rem);margin:8px 0}
-    p{color:var(--muted);line-height:1.7}
-    .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
-    video{display:block;width:100%;max-height:65vh;min-height:220px;object-fit:contain;background:#05080d;border-radius:12px}
-    .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-    button,.download{border:0;border-radius:11px;padding:12px 16px;background:var(--accent);color:#092019;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
-    button.secondary{background:#34465e;color:white}
-    button:disabled{opacity:.45;cursor:not-allowed}
-    .status{min-height:28px;color:var(--accent);margin-top:10px}
-    .hint{font-size:13px}
-    #preview{display:none;width:100%;margin-top:14px;border-radius:12px}
-    .download{display:none;margin-top:10px}
-    select{background:#26364c;color:white;border:1px solid var(--line);border-radius:10px;padding:10px;max-width:100%}
-    label{display:flex;align-items:center;gap:8px;color:var(--muted)}
-  </style>
-</head>
-<body>
-<main>
-  <h1>📸 كاميرا Free Genius Tools</h1>
-  <p>التقط الصور وسجّل الفيديو مباشرة من المتصفح. جودة التصوير القصوى تعتمد على هاتفك والكاميرا والمتصفح.</p>
-
-  <section class="panel">
-    <video id="camera" autoplay playsinline muted></video>
-    <div class="controls">
-      <button id="startBtn">تشغيل الكاميرا</button>
-      <button id="switchBtn" class="secondary" disabled>تبديل الكاميرا</button>
-      <button id="photoBtn" disabled>التقاط صورة</button>
-      <button id="recordBtn" class="secondary" disabled>بدء تسجيل الفيديو</button>
-      <button id="stopBtn" class="secondary" disabled>إيقاف الكاميرا</button>
-    </div>
-    <div class="status" id="status" role="status" aria-live="polite">اضغط «تشغيل الكاميرا» واسمح بالوصول إلى الكاميرا.</div>
-    <p class="hint">ملاحظة: يجب فتح الصفحة عبر HTTPS (مثل Cloudflare Pages) أو localhost. عند أول تشغيل سيطلب المتصفح إذن الكاميرا والميكروفون لتسجيل الفيديو مع الصوت.</p>
-  </section>
-
-  <section class="panel">
-    <h2>معاينة الصورة</h2>
-    <canvas id="canvas" hidden></canvas>
-    <img id="preview" alt="الصورة الملتقطة">
-    <a id="photoDownload" class="download" download="free-genius-photo.jpg">حفظ الصورة</a>
-  </section>
-
-  <section class="panel">
-    <h2>الفيديو المسجّل</h2>
-    <video id="playback" controls playsinline style="display:none"></video>
-    <a id="videoDownload" class="download" download="free-genius-video.webm">حفظ الفيديو</a>
-    <p class="hint">صيغة الفيديو تعتمد على دعم المتصفح. بعض الهواتف قد لا تدعم التسجيل من هذا المتصفح.</p>
-  </section>
-</main>
-
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>كاميرا Free Genius Tools</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#192538;--line:#304158;--text:#f4f7fb;--muted:#aab8ca;--accent:#5ee0b5;--gold:#f5c96a}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif}main{max-width:900px;margin:auto}
+h1{font-size:clamp(1.5rem,5vw,2.2rem)}p{color:var(--muted);line-height:1.7}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+video{display:block;width:100%;max-height:65vh;min-height:220px;object-fit:contain;background:#05080d;border-radius:12px}.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button,.download{border:0;border-radius:11px;padding:12px 16px;background:var(--accent);color:#092019;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}button.secondary{background:#34465e;color:white}button.gold{background:var(--gold);color:#2a2008}button:disabled{opacity:.45}
+.status{min-height:28px;color:var(--accent);margin-top:10px}.hint,.small{font-size:13px;color:var(--muted)}#preview{display:none;width:100%;margin-top:14px;border-radius:12px}.download{display:none;margin-top:10px}
+.premium{border-color:#806b36;background:linear-gradient(145deg,#292b2b,#1c293b)}.price{font-size:2rem;font-weight:800;color:var(--gold)}.features{padding-right:20px;color:var(--muted);line-height:2}.ad-slot{border:1px dashed #63748b;border-radius:12px;padding:14px;text-align:center;color:var(--muted);margin-top:14px;font-size:13px}
+</style></head><body><main>
+<h1>📸 كاميرا Free Genius Tools</h1><p>التقط الصور وسجّل الفيديو مباشرة من المتصفح.</p>
+<section class="panel"><video id="camera" autoplay playsinline muted></video><div class="controls">
+<button id="startBtn">تشغيل الكاميرا</button><button id="switchBtn" class="secondary" disabled>تبديل الكاميرا</button><button id="photoBtn" disabled>التقاط صورة</button><button id="recordBtn" class="secondary" disabled>بدء تسجيل الفيديو</button><button id="stopBtn" class="secondary" disabled>إيقاف الكاميرا</button></div>
+<div class="status" id="status">اضغط تشغيل الكاميرا واسمح بالوصول إليها.</div><p class="hint">الدقة تعتمد على هاتفك. يلزم HTTPS أو localhost.</p></section>
+<section class="panel"><h2>معاينة الصورة</h2><canvas id="canvas" hidden></canvas><img id="preview" alt="الصورة الملتقطة"><a id="photoDownload" class="download" download="free-genius-photo.jpg">حفظ الصورة</a></section>
+<section class="panel"><h2>الفيديو المسجّل</h2><video id="playback" controls playsinline style="display:none"></video><a id="videoDownload" class="download" download="free-genius-video.webm">حفظ الفيديو</a></section>
+<section class="panel premium"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>⭐ خطة Premium</b><h2>طوّر تجربة التصوير</h2><div class="price">$5 <span style="font-size:14px;color:var(--muted)">/ شهرياً</span></div></div><button class="gold" id="premiumBtn">الاشتراك قريباً</button></div>
+<ul class="features"><li>تجربة دون إعلانات بعد تفعيل الإعلانات</li><li>فلاتر وتأثيرات متقدمة — قيد التطوير</li><li>تحسين الصور بالذكاء الاصطناعي — قيد التطوير</li><li>مزايا إضافية للمشتركين</li></ul>
+<p class="hint">السعر المقترح 5 دولارات شهرياً. الدفع غير مفعّل الآن ولن يتم خصم أي مبلغ. سنفعّله بعد قبول مزود دفع وتجهيز التحقق الآمن على الخادم.</p></section>
+<div class="ad-slot"><b>مساحة إعلانية</b><br>ستظهر الإعلانات بعد قبول الموقع في شبكة إعلانية وإضافة كودها الرسمي.<br><span class="small">لا توجد إعلانات فعلية حالياً.</span></div>
+<p class="small" style="text-align:center">Free Genius Tools — التصوير الأساسي مجاني.</p></main>
 <script>
-(() => {
-  const camera = document.getElementById('camera');
-  const canvas = document.getElementById('canvas');
-  const preview = document.getElementById('preview');
-  const playback = document.getElementById('playback');
-  const status = document.getElementById('status');
-  const startBtn = document.getElementById('startBtn');
-  const switchBtn = document.getElementById('switchBtn');
-  const photoBtn = document.getElementById('photoBtn');
-  const recordBtn = document.getElementById('recordBtn');
-  const stopBtn = document.getElementById('stopBtn');
-  const photoDownload = document.getElementById('photoDownload');
-  const videoDownload = document.getElementById('videoDownload');
-
-  let stream = null;
-  let recorder = null;
-  let chunks = [];
-  let facingMode = 'environment';
-  let recording = false;
-
-  function setStatus(message) { status.textContent = message; }
-  function setCameraButtons(active) {
-    switchBtn.disabled = !active;
-    photoBtn.disabled = !active || recording;
-    recordBtn.disabled = !active;
-    stopBtn.disabled = !active;
-  }
-
-  async function startCamera() {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      setStatus('المتصفح لا يدعم الكاميرا أو أن الصفحة ليست عبر HTTPS.');
-      return;
-    }
-    stopCamera(false);
-    try {
-      setStatus('جارٍ تشغيل الكاميرا...');
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: true,
-        video: {
-          facingMode: { ideal: facingMode },
-          width: { ideal: 3840 },
-          height: { ideal: 2160 },
-          frameRate: { ideal: 30, max: 60 }
-        }
-      });
-      camera.srcObject = stream;
-      await camera.play();
-      setCameraButtons(true);
-      setStatus('الكاميرا تعمل. الدقة الفعلية يحددها جهازك.');
-      const track = stream.getVideoTracks()[0];
-      const settings = track?.getSettings?.() || {};
-      if (settings.width && settings.height) {
-        setStatus(`الكاميرا تعمل بدقة ${settings.width} × ${settings.height}.`);
-      }
-    } catch (error) {
-      let message = 'تعذر تشغيل الكاميرا.';
-      if (error.name === 'NotAllowedError') message = 'لم تسمح للمتصفح باستخدام الكاميرا أو الميكروفون. راجع أذونات الموقع.';
-      else if (error.name === 'NotFoundError') message = 'لم يتم العثور على كاميرا أو ميكروفون مناسب.';
-      else if (error.name === 'NotReadableError') message = 'الكاميرا مستخدمة من تطبيق آخر. أغلقه ثم حاول مجدداً.';
-      else message = `تعذر التشغيل: ${error.message || error.name}`;
-      setStatus(message);
-      setCameraButtons(false);
-    }
-  }
-
-  function stopCamera(showMessage = true) {
-    if (recording && recorder && recorder.state !== 'inactive') recorder.stop();
-    if (stream) stream.getTracks().forEach(track => track.stop());
-    stream = null;
-    camera.srcObject = null;
-    setCameraButtons(false);
-    if (showMessage) setStatus('تم إيقاف الكاميرا.');
-  }
-
-  function takePhoto() {
-    if (!stream || !camera.videoWidth) return;
-    canvas.width = camera.videoWidth;
-    canvas.height = camera.videoHeight;
-    const context = canvas.getContext('2d');
-    context.drawImage(camera, 0, 0, canvas.width, canvas.height);
-    canvas.toBlob(blob => {
-      if (!blob) { setStatus('لم نتمكن من إنشاء الصورة.'); return; }
-      const url = URL.createObjectURL(blob);
-      if (preview.dataset.url) URL.revokeObjectURL(preview.dataset.url);
-      preview.src = url;
-      preview.dataset.url = url;
-      preview.style.display = 'block';
-      photoDownload.href = url;
-      photoDownload.style.display = 'inline-block';
-      setStatus(`تم التقاط الصورة بحجم ${canvas.width} × ${canvas.height}.`);
-    }, 'image/jpeg', 0.95);
-  }
-
-  function getRecorderMimeType() {
-    if (!window.MediaRecorder) return '';
-    const types = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
-    return types.find(type => MediaRecorder.isTypeSupported(type)) || '';
-  }
-
-  function toggleRecording() {
-    if (!stream) return;
-    if (!window.MediaRecorder) {
-      setStatus('تسجيل الفيديو غير مدعوم في هذا المتصفح.');
-      return;
-    }
-    if (!recording) {
-      try {
-        chunks = [];
-        const mimeType = getRecorderMimeType();
-        recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
-        recorder.ondataavailable = event => { if (event.data && event.data.size) chunks.push(event.data); };
-        recorder.onerror = () => setStatus('حدث خطأ أثناء تسجيل الفيديو.');
-        recorder.onstop = () => {
-          const type = recorder.mimeType || 'video/webm';
-          const blob = new Blob(chunks, { type });
-          const url = URL.createObjectURL(blob);
-          playback.src = url;
-          playback.style.display = 'block';
-          videoDownload.href = url;
-          videoDownload.download = type.includes('mp4') ? 'free-genius-video.mp4' : 'free-genius-video.webm';
-          videoDownload.style.display = 'inline-block';
-          setStatus('اكتمل التسجيل. يمكنك مشاهدة الفيديو أو حفظه.');
-        };
-        recorder.start();
-        recording = true;
-        recordBtn.textContent = 'إيقاف التسجيل';
-        photoBtn.disabled = true;
-        setStatus('جارٍ تسجيل الفيديو...');
-      } catch (error) {
-        setStatus(`تعذر بدء التسجيل: ${error.message || error.name}`);
-      }
-    } else if (recorder && recorder.state !== 'inactive') {
-      recorder.stop();
-      recording = false;
-      recordBtn.textContent = 'بدء تسجيل الفيديو';
-      photoBtn.disabled = !stream;
-    }
-  }
-
-  startBtn.addEventListener('click', startCamera);
-  switchBtn.addEventListener('click', async () => {
-    facingMode = facingMode === 'environment' ? 'user' : 'environment';
-    await startCamera();
-  });
-  photoBtn.addEventListener('click', takePhoto);
-  recordBtn.addEventListener('click', toggleRecording);
-  stopBtn.addEventListener('click', () => stopCamera());
-  window.addEventListener('pagehide', () => {
-    if (stream) stream.getTracks().forEach(track => track.stop());
-  });
-})();
-</script>
-</body>
-</html>
+(()=>{const camera=document.getElementById('camera'),canvas=document.getElementById('canvas'),preview=document.getElementById('preview'),playback=document.getElementById('playback'),status=document.getElementById('status');
+const startBtn=document.getElementById('startBtn'),switchBtn=document.getElementById('switchBtn'),photoBtn=document.getElementById('photoBtn'),recordBtn=document.getElementById('recordBtn'),stopBtn=document.getElementById('stopBtn'),photoDownload=document.getElementById('photoDownload'),videoDownload=document.getElementById('videoDownload');
+let stream=null,recorder=null,chunks=[],facing='environment',recording=false;
+function msg(t){status.textContent=t}function buttons(on){switchBtn.disabled=!on;photoBtn.disabled=!on||recording;recordBtn.disabled=!on;stopBtn.disabled=!on}
+function stop(show=true){if(recording&&recorder&&recorder.state!=='inactive')recorder.stop();if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;camera.srcObject=null;recording=false;recordBtn.textContent='بدء تسجيل الفيديو';buttons(false);if(show)msg('تم إيقاف الكاميرا.')}
+async function start(){if(!navigator.mediaDevices?.getUserMedia){msg('الكاميرا تتطلب متصفحاً داعماً وصفحة HTTPS.');return}stop(false);try{msg('جارٍ تشغيل الكاميرا...');stream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:facing},width:{ideal:3840},height:{ideal:2160},frameRate:{ideal:30,max:60}}});camera.srcObject=stream;await camera.play();buttons(true);const s=stream.getVideoTracks()[0].getSettings();msg(s.width?`الكاميرا تعمل بدقة ${s.width} × ${s.height}.`:'الكاميرا تعمل.')}catch(e){buttons(false);msg(e.name==='NotAllowedError'?'لم تسمح بإذن الكاميرا أو الميكروفون.':`تعذر تشغيل الكاميرا: ${e.message||e.name}`)}}
+function photo(){if(!stream||!camera.videoWidth)return;canvas.width=camera.videoWidth;canvas.height=camera.videoHeight;canvas.getContext('2d').drawImage(camera,0,0,canvas.width,canvas.height);canvas.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b);preview.src=u;preview.style.display='block';photoDownload.href=u;photoDownload.style.display='inline-block';msg(`تم التقاط الصورة بدقة ${canvas.width} × ${canvas.height}.`)},'image/jpeg',.95)}
+function record(){if(!stream)return;if(!window.MediaRecorder){msg('تسجيل الفيديو غير مدعوم في هذا المتصفح.');return}if(!recording){try{chunks=[];const type=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));recorder=new MediaRecorder(stream,type?{mimeType:type}:undefined);recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'}),url=URL.createObjectURL(blob);playback.src=url;playback.style.display='block';videoDownload.href=url;videoDownload.style.display='inline-block';msg('اكتمل التسجيل. يمكنك مشاهدة الفيديو أو حفظه.')};recorder.start();recording=true;recordBtn.textContent='إيقاف التسجيل';photoBtn.disabled=true;msg('جارٍ تسجيل الفيديو...')}catch(e){msg('تعذر بدء التسجيل: '+e.message)}}else{recorder.stop();recording=false;recordBtn.textContent='بدء تسجيل الفيديو';photoBtn.disabled=!stream}}
+startBtn.addEventListener('click',start);switchBtn.addEventListener('click',()=>{facing=facing==='environment'?'user':'environment';start()});photoBtn.addEventListener('click',photo);recordBtn.addEventListener('click',record);stopBtn.addEventListener('click',()=>stop());document.getElementById('premiumBtn').addEventListener('click',()=>alert('خطة Premium بسعر 5 دولارات شهرياً قيد الإعداد. الدفع غير مفعّل حالياً.'));window.addEventListener('pagehide',()=>{if(stream)stream.getTracks().forEach(t=>t.stop())})})();
+</script></body></html>
