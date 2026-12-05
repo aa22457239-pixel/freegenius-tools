@@ -1,1 +1,186 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market AI - Free Genius Tools</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: white;
+}
+header {
+  text-align: center;
+  padding: 25px;
+  background: #111a30;
+}
+header h1 { color: #48d9b0; }
+.container {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 15px;
+}
+.card {
+  background: #151f35;
+  border: 1px solid #293955;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+h2 { color: #48d9b0; }
+label {
+  display: block;
+  margin: 15px 0 7px;
+}
+input, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #344765;
+  background: #0d1629;
+  color: white;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 10px;
+  background: #48d9b0;
+  color: #071b19;
+  font-size: 17px;
+  font-weight: bold;
+}
+.result {
+  min-height: 80px;
+  line-height: 2;
+  color: #dce6f5;
+}
+.small {
+  color: #aab7ce;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.status {
+  color: #ffc96b;
+  background: #302719;
+  padding: 12px;
+  border-radius: 9px;
+  line-height: 1.8;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8292aa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🤖 Market AI</h1>
+  <p>مساعدك الذكي لتحليل الأسواق المالية</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>📊 إعداد التحليل</h2>
+
+    <label>اختر السوق</label>
+    <select id="market">
+      <option value="Forex">Forex - الفوركس</option>
+      <option value="Gold">Gold - الذهب</option>
+      <option value="Crypto">Crypto - العملات الرقمية</option>
+      <option value="Stocks">Stocks - الأسهم</option>
+      <option value="Indices">Indices - المؤشرات</option>
+      <option value="Commodities">Commodities - السلع</option>
+    </select>
+
+    <label>اسم الأصل أو الرمز</label>
+    <input id="symbol" placeholder="مثال: EURUSD أو XAUUSD أو BTCUSD">
+
+    <label>نوع التحليل</label>
+    <select id="mode">
+      <option value="both">تحليل مباشر وعند الطلب</option>
+      <option value="live">تحليل مباشر</option>
+      <option value="manual">تحليل عند الطلب</option>
+    </select>
+
+    <button onclick="analyze()">🔍 حلّل الآن</button>
+  </div>
+
+  <div class="card">
+    <h2>🧠 نتيجة التحليل</h2>
+    <div id="result" class="result">
+      اختر السوق واكتب اسم الأصل، ثم اضغط على زر التحليل.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📰 الأخبار الاقتصادية</h2>
+    <div class="status">
+      قسم الأخبار جاهز للربط بمصدر أخبار مباشر.
+      <br>
+      لم يتم ربط مصدر الأخبار بعد.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📈 التحليل الفني</h2>
+    <ul class="small">
+      <li>اتجاه السوق.</li>
+      <li>الشموع اليابانية.</li>
+      <li>الدعم والمقاومة.</li>
+      <li>مؤشرات RSI و MACD.</li>
+      <li>الزخم وحركة الأسعار.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>⚠️ تنبيه مهم</h2>
+    <p class="small">
+      هذه نسخة أولية من الواجهة فقط.
+      لم يتم ربطها بعد بالأسعار الحقيقية أو الأخبار أو الذكاء الاصطناعي.
+      لا تعتمد عليها لاتخاذ صفقات حقيقية.
+      لا توجد توقعات أو أرباح مضمونة.
+    </p>
+  </div>
+
+</div>
+
+<footer>Free Genius Tools © 2026</footer>
+
+<script>
+function analyze() {
+  const market = document.getElementById("market").value;
+  const symbol = document.getElementById("symbol").value.trim();
+  const mode = document.getElementById("mode").value;
+  const result = document.getElementById("result");
+
+  if (!symbol) {
+    result.textContent = "⚠️ اكتب اسم الأصل أولاً.";
+    return;
+  }
+
+  let modeText = "مباشر وعند الطلب";
+  if (mode === "live") modeText = "مباشر";
+  if (mode === "manual") modeText = "عند الطلب";
+
+  result.innerHTML =
+    "<strong>تم تجهيز طلب التحليل</strong><br><br>" +
+    "السوق: " + market + "<br>" +
+    "الأصل: " + symbol + "<br>" +
+    "النمط: " + modeText + "<br><br>" +
+    "⏳ الواجهة تعمل، لكن محرك التحليل لم يتم ربطه بعد.";
+}
+</script>
+
+</body>
+</html>
