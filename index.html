@@ -34,4 +34,11 @@ let wr=false,we=0,wi,ws;function startWatch(){if(wr)return;wr=true;ws=Date.now()
 function ageCalc(){let d=new Date(v('birth'));if(!v('birth')||d>new Date())return show('ageOut','أدخل تاريخ ميلاد صحيح');let n=new Date(),y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;if(m<0){y--;m+=12}show('ageOut',`عمرك: ${y} سنة و${m} شهر تقريباً`)}function dateDiff(){if(!v('dateA')||!v('dateB'))return show('dateOut','اختر التاريخين');show('dateOut','الفرق: '+Math.abs(Math.round((new Date(v('dateB'))-new Date(v('dateA')))/86400000))+' يوماً')}
 $('year').textContent=new Date().getFullYear();function filter(){let cat=document.querySelector('.filter.active').dataset.cat,q=v('search').toLowerCase();document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hidden',!(cat==='all'||cat===c.dataset.cat)||(!c.dataset.name.includes(q)&&!c.textContent.toLowerCase().includes(q))))}document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter()});$('search').oninput=filter;
 let en=false;$('langBtn').onclick=()=>{en=!en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('langBtn').textContent=en?'العربية':'English';document.querySelectorAll('[data-ar]').forEach(x=>x.textContent=en?x.dataset.en:x.dataset.ar);$('search').placeholder=en?'Search tools...':'ابحث عن أداة...'};
-</script></body></html>
+const cameraLink = document.createElement('a');
+cameraLink.href = 'camera.html';
+cameraLink.textContent = '📸 افتح الكاميرا';
+cameraLink.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999;background:#16a085;color:white;padding:14px 20px;border-radius:14px;text-decoration:none;font-weight:bold;';
+document.body.appendChild(cameraLink);
+</script>
+</body>
+</html>
