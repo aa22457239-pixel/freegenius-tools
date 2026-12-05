@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeGenius - Free Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:#172033;font-family:Arial,sans-serif}
+header{background:#111827;color:white;padding:22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#70aaff}
+button{border:0;border-radius:8px;padding:12px 16px;background:#2563eb;color:white;cursor:pointer;margin:4px}
+main{max-width:950px;margin:auto;padding:25px 15px}
+.hero{text-align:center;padding:35px 5px}
+.hero h1{font-size:34px}
+.hero p{color:#64748b}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 15px #0000000d}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+textarea{height:110px}
+.result{background:#eef4ff;padding:12px;border-radius:8px;margin-top:10px}
+#qr{text-align:center;margin-top:15px}
+#qr img{max-width:220px}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ FreeGenius</div>
+<button onclick="language()">العربية</button>
+</header>
+
+<main>
+<section class="hero">
+<h1 id="title">Free Tools for Everyone</h1>
+<p id="subtitle">Useful online tools. Free and easy to use.</p>
+</section>
+
+<section class="tools">
+
+<div class="card">
+<h2 id="wordTitle">📝 Word Counter</h2>
+<textarea id="words" placeholder="Write your text here..." oninput="countWords()"></textarea>
+<div class="result" id="wordResult">Words: 0 | Characters: 0</div>
+</div>
+
+<div class="card">
+<h2 id="calcTitle">🧮 Calculator</h2>
+<input type="number" id="a" placeholder="First number">
+<input type="number" id="b" placeholder="Second number">
+<button onclick="calc('+')">+</button>
+<button onclick="calc('-')">−</button>
+<button onclick="calc('*')">×</button>
+<button onclick="calc('/')">÷</button>
+<div class="result" id="answer">Result: 0</div>
+</div>
+
+<div class="card">
+<h2 id="qrTitle">🔳 QR Code Maker</h2>
+<input id="qrText" placeholder="Enter text or link">
+<button onclick="makeQR()" id="qrButton">Create QR Code</button>
+<div id="qr"></div>
+</div>
+
+<div class="card">
+<h2 id="imageTitle">🖼️ Image Converter</h2>
+<input type="file" id="photo" accept="image/*">
+<select id="format">
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+</select>
+<button onclick="convertImage()" id="imageButton">Convert Image</button>
+</div>
+
+</section>
+</main>
+
+<footer>© 2026 FreeGenius - All rights reserved</footer>
+
+<script>
+let ar=false;
+
+function countWords(){
+let t=document.getElementById('words').value;
+let n=t.trim()?t.trim().split(/\s+/).length:0;
+let c=t.length;
+document.getElementById('wordResult').textContent=
+ar?'الكلمات: '+n+' | الحروف: '+c:
+'Words: '+n+' | Characters: '+c;
+}
+
+function calc(op){
+let a=Number(document.getElementById('a').value);
+let b=Number(document.getElementById('b').value);
+if(document.getElementById('a').value===''||
+document.getElementById('b').value===''){
+alert('Enter both numbers');return;
+}
+if(op==='/'&&b===0){alert('Cannot divide by zero');return;}
+let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
+document.getElementById('answer').textContent='Result: '+r;
+}
+
+function makeQR(){
+let t=document.getElementById('qrText').value.trim();
+if(!t){alert('Enter text first');return;}
+let img=document.createElement('img');
+img.alt='QR Code';
+img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(t);
+let box=document.getElementById('qr');
+box.innerHTML='';
+box.appendChild(img);
+}
+
+function convertImage(){
+let file=document.getElementById('photo').files[0];
+if(!file){alert('Choose an image');return;}
+let url=URL.createObjectURL(file);
+let img=new Image();
+img.onload=function(){
+let canvas=document.createElement('canvas');
+canvas.width=img.naturalWidth;
+canvas.height=img.naturalHeight;
+canvas.getContext('2d').drawImage(img,0,0);
+let format=document.getElementById('format').value;
+canvas.toBlob(function(blob){
+if(!blob){alert('Conversion failed');return;}
+let link=document.createElement('a');
+link.href=URL.createObjectURL(blob);
+link.download=format==='image/png'?'image.png':'image.jpg';
+link.click();
+URL.revokeObjectURL(link.href);
+},format,0.9);
+URL.revokeObjectURL(url);
+};
+img.onerror=function(){
+URL.revokeObjectURL(url);
+alert('Could not open image');
+};
+img.src=url;
+}
+
+function language(){
+ar=!ar;
+document.documentElement.lang=ar?'ar':'en';
+document.documentElement.dir=ar?'rtl':'ltr';
+document.querySelector('header button').textContent=ar?'English':'العربية';
+document.getElementById('title').textContent=ar?'أدوات مجانية للجميع':'Free Tools for Everyone';
+document.getElementById('subtitle').textContent=ar?'أدوات مفيدة ومجانية وسهلة الاستخدام':'Useful online tools. Free and easy to use.';
+document.getElementById('wordTitle').textContent=ar?'📝 عداد الكلمات':'📝 Word Counter';
+document.getElementById('calcTitle').textContent=ar?'🧮 آلة حاسبة':'🧮 Calculator';
+document.getElementById('qrTitle').textContent=ar?'🔳 إنشاء رمز QR':'🔳 QR Code Maker';
+document.getElementById('imageTitle').textContent=ar?'🖼️ تحويل الصور':'🖼️ Image Converter';
+document.getElementById('words').placeholder=ar?'اكتب النص هنا...':'Write your text here...';
+document.getElementById('qrText').placeholder=ar?'أدخل نصاً أو رابطاً':'Enter text or link';
+document.getElementById('qrButton').textContent=ar?'إنشاء الرمز':'Create QR Code';
+document.getElementById('imageButton').textContent=ar?'تحويل الصورة':'Convert Image';
+countWords();
+}
+</script>
+</body>
+</html>
