@@ -1,163 +1,37 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FreeGenius - Free Online Tools</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f6fb;color:#172033;font-family:Arial,sans-serif}
-header{background:#111827;color:white;padding:22px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;color:#70aaff}
-button{border:0;border-radius:8px;padding:12px 16px;background:#2563eb;color:white;cursor:pointer;margin:4px}
-main{max-width:950px;margin:auto;padding:25px 15px}
-.hero{text-align:center;padding:35px 5px}
-.hero h1{font-size:34px}
-.hero p{color:#64748b}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 15px #0000000d}
-input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
-textarea{height:110px}
-.result{background:#eef4ff;padding:12px;border-radius:8px;margin-top:10px}
-#qr{text-align:center;margin-top:15px}
-#qr img{max-width:220px}
-footer{text-align:center;padding:25px;color:#777}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">✦ FreeGenius</div>
-<button onclick="language()">العربية</button>
-</header>
-
-<main>
-<section class="hero">
-<h1 id="title">Free Tools for Everyone</h1>
-<p id="subtitle">Useful online tools. Free and easy to use.</p>
-</section>
-
-<section class="tools">
-
-<div class="card">
-<h2 id="wordTitle">📝 Word Counter</h2>
-<textarea id="words" placeholder="Write your text here..." oninput="countWords()"></textarea>
-<div class="result" id="wordResult">Words: 0 | Characters: 0</div>
-</div>
-
-<div class="card">
-<h2 id="calcTitle">🧮 Calculator</h2>
-<input type="number" id="a" placeholder="First number">
-<input type="number" id="b" placeholder="Second number">
-<button onclick="calc('+')">+</button>
-<button onclick="calc('-')">−</button>
-<button onclick="calc('*')">×</button>
-<button onclick="calc('/')">÷</button>
-<div class="result" id="answer">Result: 0</div>
-</div>
-
-<div class="card">
-<h2 id="qrTitle">🔳 QR Code Maker</h2>
-<input id="qrText" placeholder="Enter text or link">
-<button onclick="makeQR()" id="qrButton">Create QR Code</button>
-<div id="qr"></div>
-</div>
-
-<div class="card">
-<h2 id="imageTitle">🖼️ Image Converter</h2>
-<input type="file" id="photo" accept="image/*">
-<select id="format">
-<option value="image/png">PNG</option>
-<option value="image/jpeg">JPG</option>
-</select>
-<button onclick="convertImage()" id="imageButton">Convert Image</button>
-</div>
-
-</section>
-</main>
-
-<footer>© 2026 FreeGenius - All rights reserved</footer>
-
-<script>
-let ar=false;
-
-function countWords(){
-let t=document.getElementById('words').value;
-let n=t.trim()?t.trim().split(/\s+/).length:0;
-let c=t.length;
-document.getElementById('wordResult').textContent=
-ar?'الكلمات: '+n+' | الحروف: '+c:
-'Words: '+n+' | Characters: '+c;
-}
-
-function calc(op){
-let a=Number(document.getElementById('a').value);
-let b=Number(document.getElementById('b').value);
-if(document.getElementById('a').value===''||
-document.getElementById('b').value===''){
-alert('Enter both numbers');return;
-}
-if(op==='/'&&b===0){alert('Cannot divide by zero');return;}
-let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
-document.getElementById('answer').textContent='Result: '+r;
-}
-
-function makeQR(){
-let t=document.getElementById('qrText').value.trim();
-if(!t){alert('Enter text first');return;}
-let img=document.createElement('img');
-img.alt='QR Code';
-img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(t);
-let box=document.getElementById('qr');
-box.innerHTML='';
-box.appendChild(img);
-}
-
-function convertImage(){
-let file=document.getElementById('photo').files[0];
-if(!file){alert('Choose an image');return;}
-let url=URL.createObjectURL(file);
-let img=new Image();
-img.onload=function(){
-let canvas=document.createElement('canvas');
-canvas.width=img.naturalWidth;
-canvas.height=img.naturalHeight;
-canvas.getContext('2d').drawImage(img,0,0);
-let format=document.getElementById('format').value;
-canvas.toBlob(function(blob){
-if(!blob){alert('Conversion failed');return;}
-let link=document.createElement('a');
-link.href=URL.createObjectURL(blob);
-link.download=format==='image/png'?'image.png':'image.jpg';
-link.click();
-URL.revokeObjectURL(link.href);
-},format,0.9);
-URL.revokeObjectURL(url);
-};
-img.onerror=function(){
-URL.revokeObjectURL(url);
-alert('Could not open image');
-};
-img.src=url;
-}
-
-function language(){
-ar=!ar;
-document.documentElement.lang=ar?'ar':'en';
-document.documentElement.dir=ar?'rtl':'ltr';
-document.querySelector('header button').textContent=ar?'English':'العربية';
-document.getElementById('title').textContent=ar?'أدوات مجانية للجميع':'Free Tools for Everyone';
-document.getElementById('subtitle').textContent=ar?'أدوات مفيدة ومجانية وسهلة الاستخدام':'Useful online tools. Free and easy to use.';
-document.getElementById('wordTitle').textContent=ar?'📝 عداد الكلمات':'📝 Word Counter';
-document.getElementById('calcTitle').textContent=ar?'🧮 آلة حاسبة':'🧮 Calculator';
-document.getElementById('qrTitle').textContent=ar?'🔳 إنشاء رمز QR':'🔳 QR Code Maker';
-document.getElementById('imageTitle').textContent=ar?'🖼️ تحويل الصور':'🖼️ Image Converter';
-document.getElementById('words').placeholder=ar?'اكتب النص هنا...':'Write your text here...';
-document.getElementById('qrText').placeholder=ar?'أدخل نصاً أو رابطاً':'Enter text or link';
-document.getElementById('qrButton').textContent=ar?'إنشاء الرمز':'Create QR Code';
-document.getElementById('imageButton').textContent=ar?'تحويل الصورة':'Convert Image';
-countWords();
-}
-</script>
-</body>
-</html>
+<!doctype html><n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2563eb"><title>Free Genius Tools</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4eaf2;--blue:#2563eb;--pale:#eaf1ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Tahoma,Arial,sans-serif}header{background:linear-gradient(135deg,#142b55,#2563eb);color:white;padding:26px 18px 34px}.top,.hero,main{max-width:1120px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:800}.lang{background:#ffffff20;color:white;border:1px solid #ffffff70;border-radius:12px;padding:9px 13px}.hero{margin-top:24px}.hero h1{font-size:clamp(28px,5vw,43px);margin:0 0 8px}.hero p{color:#dce7ff;margin:0}main{padding:0 16px 40px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 18px}.search{flex:1;min-width:210px}.search,input,textarea,select{font:inherit;border:1px solid #dce3ed;border-radius:11px;padding:12px;background:white;color:var(--ink);width:100%;margin:5px 0}.filters,.actions{display:flex;gap:7px;flex-wrap:wrap}.filter,button{font:inherit;border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:white;cursor:pointer;font-weight:650}.filter{background:white;color:var(--muted);border:1px solid var(--line)}.filter.active{background:var(--blue);color:white}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px #1720330b;min-width:0}.card h2{font-size:19px;margin:0 0 13px}.emoji{font-size:23px;margin-left:7px}textarea{min-height:88px;resize:vertical}.result{background:#f0f5ff;border-radius:11px;padding:11px;margin-top:10px;min-height:40px;overflow-wrap:anywhere;white-space:pre-wrap}.small{font-size:12px;color:var(--muted)}button.secondary{background:var(--pale);color:#1e4fb4}button.ghost{background:#eef1f6;color:#39465c}.hidden{display:none!important}#qr{margin-top:10px;background:white;display:inline-block}footer{text-align:center;color:var(--muted);padding:22px;font-size:13px}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid{grid-template-columns:1fr}}
+</style></head><body><header><div class="top"><div class="brand">⚡ Free Genius Tools</div><button class="lang" id="langBtn">English</button></div><div class="hero"><h1 data-ar="أدواتك الذكية في مكان واحد" data-en="Your smart tools, all in one place">أدواتك الذكية في مكان واحد</h1><p data-ar="أدوات مجانية وسهلة للنصوص والصور والحساب والمزيد." data-en="Free and easy tools for text, images, calculations and more.">أدوات مجانية وسهلة للنصوص والصور والحساب والمزيد.</p></div></header><main><div class="toolbar"><input id="search" class="search" placeholder="ابحث عن أداة..."><div class="filters"><button class="filter active" data-cat="all">الكل</button><button class="filter" data-cat="text">النصوص</button><button class="filter" data-cat="image">الصور</button><button class="filter" data-cat="dev">المطورون</button><button class="filter" data-cat="daily">يومية</button></div></div><section class="grid" id="tools">
+<article class="card" data-cat="text" data-name="word counter عداد الكلمات"><h2>📝 عدّاد الكلمات والحروف</h2><textarea id="wc" placeholder="اكتب النص هنا..."></textarea><div class="result" id="wcOut">الكلمات: 0 | الأحرف: 0</div></article>
+<article class="card" data-cat="daily" data-name="calculator آلة حاسبة"><h2>🧮 آلة حاسبة</h2><input id="a" type="number" placeholder="الرقم الأول"><input id="b" type="number" placeholder="الرقم الثاني"><div class="actions"><button onclick="calc('+')">+</button><button onclick="calc('-')">−</button><button onclick="calc('*')">×</button><button onclick="calc('/')">÷</button></div><div class="result" id="calcOut">النتيجة: 0</div></article>
+<article class="card" data-cat="daily" data-name="qr code رمز"><h2>▦ مولّد QR Code</h2><input id="qrText" placeholder="اكتب رابطاً أو نصاً"><button onclick="makeQR()">إنشاء الرمز</button><div id="qr"></div></article>
+<article class="card" data-cat="text" data-name="password كلمات المرور"><h2>🔐 مولّد كلمات المرور</h2><input id="pwLen" type="number" min="6" max="64" value="16"><div class="actions"><button onclick="password()">إنشاء</button><button class="secondary" onclick="copy('pwOut')">نسخ</button></div><div class="result" id="pwOut">—</div></article>
+<article class="card" data-cat="text" data-name="uppercase lowercase"><h2>🔠 تغيير حالة الأحرف</h2><textarea id="caseIn" placeholder="اكتب النص..."></textarea><div class="actions"><button onclick="caseText('upper')">كبيرة</button><button onclick="caseText('lower')">صغيرة</button><button onclick="caseText('title')">أول كل كلمة</button></div><div class="result" id="caseOut"></div></article>
+<article class="card" data-cat="text" data-name="remove spaces المسافات"><h2>🧹 إزالة المسافات الزائدة</h2><textarea id="spaceIn"></textarea><button onclick="show('spaceOut',v('spaceIn').replace(/[ \\t]+/g,' ').replace(/ *\n */g,'\n').trim())">تنظيف</button><div class="result" id="spaceOut"></div></article>
+<article class="card" data-cat="text" data-name="reverse text عكس النص"><h2>🔁 عكس النص</h2><textarea id="revIn"></textarea><button onclick="show('revOut',[...v('revIn')].reverse().join(''))">اعكس النص</button><div class="result" id="revOut"></div></article>
+<article class="card" data-cat="image" data-name="image pdf صور"><h2>📄 تحويل الصور إلى PDF</h2><input id="pdfFiles" type="file" accept="image/*" multiple><button onclick="imagesPDF()">إنشاء PDF</button><div class="result" id="pdfOut">اختر صوراً.</div></article>
+<article class="card" data-cat="image" data-name="compress image ضغط الصور"><h2>🗜️ ضغط الصور</h2><input id="compressFile" type="file" accept="image/*"><label class="small">جودة الصورة</label><input id="quality" type="range" min="20" max="95" value="70"><button onclick="compressImage()">ضغط وتنزيل</button><div class="result" id="compressOut"></div></article>
+<article class="card" data-cat="image" data-name="resize image حجم الصور"><h2>📐 تغيير حجم الصور</h2><input id="resizeFile" type="file" accept="image/*"><input id="rw" type="number" placeholder="العرض"><input id="rh" type="number" placeholder="الارتفاع"><button onclick="resizeImage()">تغيير الحجم</button><div class="result" id="resizeOut"></div></article>
+<article class="card" data-cat="image" data-name="color picker الالوان"><h2>🎨 اختيار الألوان</h2><input id="color" type="color" value="#2563eb" oninput="show('colorOut',this.value.toUpperCase())"><div class="result" id="colorOut">#2563EB</div><button class="secondary" onclick="copy('colorOut')">نسخ اللون</button></article>
+<article class="card" data-cat="dev" data-name="json formatter تنسيق"><h2>🧩 تنسيق JSON</h2><textarea id="jsonIn" placeholder='{"name":"Genius"}'></textarea><button onclick="formatJSON()">تنسيق</button><div class="result" id="jsonOut"></div></article>
+<article class="card" data-cat="dev" data-name="base64 encode decode"><h2>🔏 Base64 تشفير وفك</h2><textarea id="b64In"></textarea><div class="actions"><button onclick="b64(true)">تشفير</button><button class="secondary" onclick="b64(false)">فك التشفير</button></div><div class="result" id="b64Out"></div></article>
+<article class="card" data-cat="dev" data-name="url encode decode"><h2>🔗 ترميز روابط URL</h2><textarea id="urlIn"></textarea><div class="actions"><button onclick="urlTool(true)">ترميز</button><button class="secondary" onclick="urlTool(false)">فك الترميز</button></div><div class="result" id="urlOut"></div></article>
+<article class="card" data-cat="daily" data-name="unit converter تحويل الوحدات"><h2>📏 تحويل الوحدات</h2><input id="unitVal" type="number" placeholder="القيمة"><select id="unitType"><option value="kmmi">كم إلى ميل</option><option value="mikm">ميل إلى كم</option><option value="cmIn">سم إلى بوصة</option><option value="inCm">بوصة إلى سم</option><option value="kgLb">كغ إلى رطل</option><option value="lbKg">رطل إلى كغ</option><option value="cF">°C إلى °F</option><option value="fC">°F إلى °C</option></select><button onclick="convertUnit()">تحويل</button><div class="result" id="unitOut"></div></article>
+<article class="card" data-cat="daily" data-name="currency converter العملات"><h2>💱 تحويل العملات</h2><input id="money" type="number" placeholder="المبلغ"><input id="rate" type="number" step="any" placeholder="سعر الصرف الحالي"><p class="small">أدخل سعر الصرف الحالي يدوياً.</p><button onclick="show('moneyOut',v('money')&&v('rate')?'النتيجة: '+(Number(v('money'))*Number(v('rate'))).toFixed(4):'أدخل المبلغ وسعر الصرف')">احسب</button><div class="result" id="moneyOut"></div></article>
+<article class="card" data-cat="daily" data-name="stopwatch ساعة إيقاف"><h2>⏱️ ساعة إيقاف</h2><div class="result" id="watch" style="font-size:25px;text-align:center">00:00:00.0</div><div class="actions"><button onclick="startWatch()">بدء</button><button class="secondary" onclick="pauseWatch()">إيقاف مؤقت</button><button class="ghost" onclick="resetWatch()">إعادة</button></div></article>
+<article class="card" data-cat="daily" data-name="timer مؤقت"><h2>⏳ مؤقت رقمي</h2><input id="tm" type="number" placeholder="الدقائق"><input id="ts" type="number" placeholder="الثواني"><div class="actions"><button onclick="startTimer()">ابدأ</button><button class="secondary" onclick="stopTimer()">إيقاف</button></div><div class="result" id="timerOut">00:00</div></article>
+<article class="card" data-cat="daily" data-name="age calculator حساب العمر"><h2>🎂 حساب العمر</h2><input id="birth" type="date"><button onclick="ageCalc()">احسب عمري</button><div class="result" id="ageOut"></div></article>
+<article class="card" data-cat="daily" data-name="date difference تاريخين"><h2>📅 الفرق بين تاريخين</h2><input id="dateA" type="date"><input id="dateB" type="date"><button onclick="dateDiff()">احسب الفرق</button><div class="result" id="dateOut"></div></article>
+</section></main><footer>© <span id="year"></span> Free Genius Tools · أدوات مجانية للجميع</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script>
+const $=id=>document.getElementById(id),v=id=>$(id).value,show=(id,t)=>$(id).textContent=t;function copy(id){navigator.clipboard?.writeText($(id).textContent).then(()=>alert('تم النسخ')).catch(()=>alert('انسخ النص يدوياً'))}
+$('wc').oninput=()=>{let t=v('wc').trim();show('wcOut',`الكلمات: ${t?t.split(/\s+/).length:0} | الأحرف: ${v('wc').length}`)};function calc(op){let a=Number(v('a')),b=Number(v('b'));if(!v('a')||!v('b'))return show('calcOut','أدخل الرقمين');if(op==='/'&&b===0)return show('calcOut','لا يمكن القسمة على صفر');show('calcOut','النتيجة: '+({'+':a+b,'-':a-b,'*':a*b,'/':a/b}[op]))}
+function makeQR(){if(!v('qrText').trim())return alert('اكتب نصاً أو رابطاً');if(!window.QRCode)return alert('تحقق من اتصال الإنترنت');$('qr').innerHTML='';new QRCode($('qr'),{text:v('qrText'),width:180,height:180})}function password(){let n=Math.max(6,Math.min(64,Number(v('pwLen'))||16)),c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*_-',a=new Uint32Array(n);crypto.getRandomValues(a);show('pwOut',Array.from(a,x=>c[x%c.length]).join(''))}
+function caseText(m){let t=v('caseIn');show('caseOut',m==='upper'?t.toUpperCase():m==='lower'?t.toLowerCase():t.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase()))}function formatJSON(){try{show('jsonOut',JSON.stringify(JSON.parse(v('jsonIn')),null,2))}catch(e){show('jsonOut','JSON غير صالح: '+e.message)}}function b64(enc){try{let t=v('b64In');show('b64Out',enc?btoa(unescape(encodeURIComponent(t))):decodeURIComponent(escape(atob(t))))}catch(e){show('b64Out','تعذر التحويل؛ تحقق من النص')}}function urlTool(enc){try{show('urlOut',enc?encodeURIComponent(v('urlIn')):decodeURIComponent(v('urlIn')))}catch(e){show('urlOut','النص غير صالح')}}
+function convertUnit(){let x=Number(v('unitVal')),f={kmmi:x=>x*.621371,mikm:x=>x*1.609344,cmIn:x=>x/2.54,inCm:x=>x*2.54,kgLb:x=>x*2.20462,lbKg:x=>x/2.20462,cF:x=>x*9/5+32,fC:x=>(x-32)*5/9}[v('unitType')];show('unitOut',v('unitVal')?f(x).toFixed(4):'أدخل قيمة')}
+function img(file,cb){if(!file)return alert('اختر صورة');let im=new Image(),u=URL.createObjectURL(file);im.onload=()=>cb(im,u);im.src=u}function download(b,n){let a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}function compressImage(){let f=$('compressFile').files[0];img(f,(im,u)=>{let c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>{download(b,'compressed.jpg');show('compressOut',`قبل: ${(f.size/1024).toFixed(1)} KB | بعد: ${(b.size/1024).toFixed(1)} KB`);URL.revokeObjectURL(u)},'image/jpeg',Number(v('quality'))/100)})}function resizeImage(){let f=$('resizeFile').files[0],w=Number(v('rw')),h=Number(v('rh'));if(!w||!h)return alert('أدخل العرض والارتفاع');img(f,(im,u)=>{let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);c.toBlob(b=>{download(b,'resized.png');show('resizeOut',`تم تغيير الحجم إلى ${w} × ${h}`);URL.revokeObjectURL(u)})})}
+async function imagesPDF(){let fs=[...$('pdfFiles').files];if(!fs.length)return alert('اختر صوراً');if(!window.jspdf)return alert('تحقق من الإنترنت لتحميل مكتبة PDF');let {jsPDF}=window.jspdf,d=new jsPDF();for(let i=0;i<fs.length;i++){let data=await new Promise(r=>{let x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(fs[i])});let im=await new Promise(r=>{let x=new Image();x.onload=()=>r(x);x.src=data});if(i)d.addPage();let w=d.internal.pageSize.getWidth(),h=d.internal.pageSize.getHeight(),s=Math.min(w/im.width,h/im.height);d.addImage(data,'JPEG',(w-im.width*s)/2,(h-im.height*s)/2,im.width*s,im.height*s)}d.save('images.pdf');show('pdfOut','تم إنشاء ملف PDF وتنزيله')}
+let wr=false,we=0,wi,ws;function startWatch(){if(wr)return;wr=true;ws=Date.now()-we;wi=setInterval(()=>{we=Date.now()-ws;let t=we/1000;show('watch',[Math.floor(t/3600),Math.floor(t%3600/60),Math.floor(t%60)].map(x=>String(x).padStart(2,'0')).join(':')+'.'+Math.floor(t*10%10))},100)}function pauseWatch(){wr=false;clearInterval(wi)}function resetWatch(){pauseWatch();we=0;show('watch','00:00:00.0')}let ti;function startTimer(){stopTimer();let n=(Number(v('tm'))||0)*60+(Number(v('ts'))||0);if(n<=0)return alert('أدخل مدة صحيحة');let tick=()=>{show('timerOut',String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'));if(n--<=0){stopTimer();alert('انتهى الوقت')}};tick();ti=setInterval(tick,1000)}function stopTimer(){clearInterval(ti)}
+function ageCalc(){let d=new Date(v('birth'));if(!v('birth')||d>new Date())return show('ageOut','أدخل تاريخ ميلاد صحيح');let n=new Date(),y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;if(m<0){y--;m+=12}show('ageOut',`عمرك: ${y} سنة و${m} شهر تقريباً`)}function dateDiff(){if(!v('dateA')||!v('dateB'))return show('dateOut','اختر التاريخين');show('dateOut','الفرق: '+Math.abs(Math.round((new Date(v('dateB'))-new Date(v('dateA')))/86400000))+' يوماً')}
+$('year').textContent=new Date().getFullYear();function filter(){let cat=document.querySelector('.filter.active').dataset.cat,q=v('search').toLowerCase();document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hidden',!(cat==='all'||cat===c.dataset.cat)||(!c.dataset.name.includes(q)&&!c.textContent.toLowerCase().includes(q))))}document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter()});$('search').oninput=filter;
+let en=false;$('langBtn').onclick=()=>{en=!en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('langBtn').textContent=en?'العربية':'English';document.querySelectorAll('[data-ar]').forEach(x=>x.textContent=en?x.dataset.en:x.dataset.ar);$('search').placeholder=en?'Search tools...':'ابحث عن أداة...'};
+</script></body></html>
