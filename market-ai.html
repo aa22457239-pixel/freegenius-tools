@@ -158,28 +158,49 @@ footer {
 <footer>Free Genius Tools © 2026</footer>
 
 <script>
-function analyze() {
+
+const API_BASE = "https://noisy-lab-c8e7.aa22457239.workers.dev";
+
+async function analyze() {
   const market = document.getElementById("market").value;
   const symbol = document.getElementById("symbol").value.trim();
   const mode = document.getElementById("mode").value;
   const result = document.getElementById("result");
 
   if (!symbol) {
-    result.textContent = "⚠️ اكتب اسم الأصل أولاً.";
+    result.textContent = "⚠️ اكتب رمز الأصل أولاً.";
     return;
   }
 
-  let modeText = "مباشر وعند الطلب";
-  if (mode === "live") modeText = "مباشر";
-  if (mode === "manual") modeText = "عند الطلب";
+  result.textContent = "⏳ جارٍ الاتصال بمحرك السوق...";
 
-  result.innerHTML =
-    "<strong>تم تجهيز طلب التحليل</strong><br><br>" +
-    "السوق: " + market + "<br>" +
-    "الأصل: " + symbol + "<br>" +
-    "النمط: " + modeText + "<br><br>" +
-    "⏳ الواجهة تعمل، لكن محرك التحليل لم يتم ربطه بعد.";
+  try {
+    const url = API_BASE + "/api/market?symbol=" +
+      encodeURIComponent(symbol);
+
+    const response = await fetch(url);
+    const payload = await response.json();
+
+    if (!response.ok || payload.status !== "success") {
+      throw new Error(payload.message || "تعذر جلب بيانات السوق");
+    }
+
+    const price = payload.data?.price ?? payload.data;
+
+    result.textContent =
+      "✅ تم الاتصال بنجاح\n\n" +
+      "السوق: " + market + "\n" +
+      "الأصل: " + symbol + "\n" +
+      "السعر: " + price + "\n" +
+      "مصدر البيانات: " + (payload.source || "Twelve Data") +
+      "\nوقت التحديث: " + (payload.updatedAt || "غير محدد") +
+      "\n\n⚠️ هذه بيانات سعرية وليست توصية تداول.";
+  } catch (error) {
+    result.textContent =
+      "❌ حدث خطأ أثناء الاتصال:\n" + error.message;
+  }
 }
+  
 </script>
 
 </body>
