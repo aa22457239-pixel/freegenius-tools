@@ -5,74 +5,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Market AI - Free Genius Tools</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #0b1020;
   color: white;
 }
+
 header {
   text-align: center;
   padding: 25px;
   background: #111a30;
 }
+
 header h1 { color: #48d9b0; }
+
 .container {
   max-width: 850px;
   margin: 25px auto;
   padding: 15px;
 }
+
 .card {
   background: #151f35;
   border: 1px solid #293955;
-  border-radius: 15px;
+  border-radius: 20px;
   padding: 20px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
+
 h2 { color: #48d9b0; }
+
 label {
   display: block;
-  margin: 15px 0 7px;
+  margin: 18px 0 8px;
 }
+
 input, select {
   width: 100%;
-  padding: 13px;
-  border-radius: 9px;
-  border: 1px solid #344765;
-  background: #0d1629;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid #34445e;
+  background: #0d1528;
   color: white;
-  font-size: 16px;
+  font-size: 17px;
 }
+
 button {
   width: 100%;
-  padding: 14px;
-  margin-top: 20px;
-  border: none;
-  border-radius: 10px;
+  padding: 18px;
+  margin-top: 25px;
+  border: 0;
+  border-radius: 15px;
   background: #48d9b0;
-  color: #071b19;
-  font-size: 17px;
+  color: #08251e;
+  font-size: 20px;
   font-weight: bold;
+  cursor: pointer;
 }
+
+button:disabled {
+  opacity: 0.6;
+}
+
 .result {
-  min-height: 80px;
+  white-space: pre-wrap;
   line-height: 2;
-  color: #dce6f5;
+  font-size: 17px;
+  overflow-wrap: anywhere;
 }
-.small {
-  color: #aab7ce;
-  font-size: 14px;
-  line-height: 1.9;
+
+.notice {
+  background: #302819;
+  color: #f2c879;
+  padding: 15px;
+  border-radius: 12px;
+  line-height: 2;
 }
-.status {
-  color: #ffc96b;
-  background: #302719;
-  padding: 12px;
-  border-radius: 9px;
-  line-height: 1.8;
-}
+
 footer {
   text-align: center;
   padding: 25px;
@@ -104,7 +118,8 @@ footer {
     </select>
 
     <label>اسم الأصل أو الرمز</label>
-    <input id="symbol" placeholder="مثال: EURUSD أو XAUUSD أو BTCUSD">
+    <input id="symbol" type="text" value="XAU/USD"
+      placeholder="مثال: EUR/USD أو XAU/USD">
 
     <label>نوع التحليل</label>
     <select id="mode">
@@ -113,94 +128,133 @@ footer {
       <option value="manual">تحليل عند الطلب</option>
     </select>
 
-    <button onclick="analyze()">🔍 حلّل الآن</button>
+    <button id="analyzeButton" onclick="analyze()">
+      🔍 حلل الآن
+    </button>
   </div>
 
   <div class="card">
     <h2>🧠 نتيجة التحليل</h2>
     <div id="result" class="result">
-      اختر السوق واكتب اسم الأصل، ثم اضغط على زر التحليل.
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>📰 الأخبار الاقتصادية</h2>
-    <div class="status">
-      قسم الأخبار جاهز للربط بمصدر أخبار مباشر.
-      <br>
-      لم يتم ربط مصدر الأخبار بعد.
+      أدخل رمز الأصل واضغط على حلل الآن.
     </div>
   </div>
 
   <div class="card">
     <h2>📈 التحليل الفني</h2>
-    <ul class="small">
-      <li>اتجاه السوق.</li>
-      <li>الشموع اليابانية.</li>
-      <li>الدعم والمقاومة.</li>
-      <li>مؤشرات RSI و MACD.</li>
-      <li>الزخم وحركة الأسعار.</li>
-    </ul>
+    <div id="technical" class="result">
+      في انتظار بيانات التحليل الفني...
+    </div>
   </div>
 
   <div class="card">
-    <h2>⚠️ تنبيه مهم</h2>
-    <p class="small">
-      هذه نسخة أولية من الواجهة فقط.
-      لم يتم ربطها بعد بالأسعار الحقيقية أو الأخبار أو الذكاء الاصطناعي.
-      لا تعتمد عليها لاتخاذ صفقات حقيقية.
-      لا توجد توقعات أو أرباح مضمونة.
+    <h2>📰 الأخبار الاقتصادية</h2>
+    <div class="notice">
+      قسم الأخبار جاهز للربط بمصدر أخبار اقتصادي.
+      لم يتم ربط مصدر الأخبار بعد.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚠️ تنبيه</h2>
+    <p class="result">
+      نتائج التحليل احتمالية وليست ضماناً لاتجاه السوق،
+      ولا تعتبر توصية مالية أو دعوة للبيع والشراء.
     </p>
   </div>
 
 </div>
 
-<footer>Free Genius Tools © 2026</footer>
+<footer>
+  Free Genius Tools © 2026
+</footer>
 
 <script>
-
-const API_BASE = "https://noisy-lab-c8e7.aa22457239.workers.dev";
+const API_BASE =
+  "https://noisy-lab-c8e7.aa22457239.workers.dev";
 
 async function analyze() {
+
   const market = document.getElementById("market").value;
   const symbol = document.getElementById("symbol").value.trim();
-  const mode = document.getElementById("mode").value;
   const result = document.getElementById("result");
+  const technical = document.getElementById("technical");
+  const button = document.getElementById("analyzeButton");
 
   if (!symbol) {
     result.textContent = "⚠️ اكتب رمز الأصل أولاً.";
     return;
   }
 
-  result.textContent = "⏳ جارٍ الاتصال بمحرك السوق...";
+  button.disabled = true;
+  button.textContent = "⏳ جارٍ التحليل...";
+  result.textContent = "جارٍ الاتصال بمحرك التحليل...";
+  technical.textContent = "جارٍ جلب المؤشرات الفنية...";
 
   try {
-    const url = API_BASE + "/api/market?symbol=" +
-      encodeURIComponent(symbol);
+
+    const url = API_BASE +
+      "/api/analyze?symbol=" +
+      encodeURIComponent(symbol) +
+      "&interval=5min";
 
     const response = await fetch(url);
-    const payload = await response.json();
+    const analysis = await response.json();
 
-    if (!response.ok || payload.status !== "success") {
-      throw new Error(payload.message || "تعذر جلب بيانات السوق");
+    if (!response.ok || analysis.status !== "success") {
+      throw new Error(
+        analysis.message || "تعذر جلب بيانات التحليل الفني"
+      );
     }
 
-    const price = payload.data?.price ?? payload.data;
+    const indicators = analysis.indicators || {};
+
+    const signalText = {
+      BUY: "🟢 شراء محتمل",
+      SELL: "🔴 بيع محتمل",
+      WAIT: "🟡 انتظار"
+    };
+
+    const signal =
+      signalText[analysis.signal] || "غير محددة";
 
     result.textContent =
-      "✅ تم الاتصال بنجاح\n\n" +
+      "✅ اكتمل التحليل بنجاح\n\n" +
       "السوق: " + market + "\n" +
       "الأصل: " + symbol + "\n" +
-      "السعر: " + price + "\n" +
-      "مصدر البيانات: " + (payload.source || "Twelve Data") +
-      "\nوقت التحديث: " + (payload.updatedAt || "غير محدد") +
-      "\n\n⚠️ هذه بيانات سعرية وليست توصية تداول.";
+      "السعر: " + (analysis.price ?? "غير متوفر") + "\n\n" +
+      "📈 الإشارة: " + signal + "\n\n" +
+      "وقت التحديث: " +
+      (analysis.updatedAt || "غير متوفر") +
+      "\n\n⚠️ هذا تحليل احتمالي وليس توصية تداول.";
+
+    technical.textContent =
+      "📊 المؤشرات الفنية\n\n" +
+      "RSI: " + (indicators.RSI ?? "غير متوفر") + "\n" +
+      "SMA 9: " + (indicators.SMA9 ?? "غير متوفر") + "\n" +
+      "SMA 21: " + (indicators.SMA21 ?? "غير متوفر") + "\n" +
+      "MACD: " + (indicators.MACD ?? "غير متوفر") +
+      "\n\n" +
+      "📝 أسباب الإشارة:\n" +
+      (Array.isArray(analysis.reasons)
+        ? analysis.reasons.join("\n")
+        : "لا توجد أسباب متاحة");
+
   } catch (error) {
+
     result.textContent =
-      "❌ حدث خطأ أثناء الاتصال:\n" + error.message;
+      "❌ حدث خطأ أثناء التحليل:\n" + error.message;
+
+    technical.textContent =
+      "تعذر جلب المؤشرات الفنية. حاول مرة أخرى.";
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "🔍 حلل الآن";
+
   }
 }
-  
 </script>
 
 </body>
