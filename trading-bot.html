@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRADING AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#0b1220;color:#f8fafc;
+  font-family:Arial,sans-serif;padding:18px
+}
+.container{max-width:650px;margin:auto}
+header{text-align:center;padding:20px 0}
+h1{color:#38bdf8;margin:8px}
+.subtitle{color:#94a3b8}
+.card{
+  background:#172235;border:1px solid #293950;
+  border-radius:16px;padding:18px;margin:14px 0
+}
+label{display:block;margin:12px 0 7px;color:#cbd5e1}
+input,select,button{
+  width:100%;padding:14px;border-radius:10px;
+  border:1px solid #40516a;background:#0d1728;
+  color:white;font-size:16px
+}
+button{
+  background:#0284c7;border:0;font-weight:bold;
+  margin-top:18px;cursor:pointer
+}
+button:disabled{opacity:.5}
+.result{text-align:center;padding:20px}
+.signal{font-size:32px;font-weight:bold;margin:12px}
+.buy{color:#4ade80}
+.sell{color:#fb7185}
+.wait{color:#facc15}
+.price{font-size:28px;color:#38bdf8;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{
+  background:#0d1728;border-radius:10px;
+  padding:13px;text-align:center
+}
+.stat small{display:block;color:#94a3b8;margin-bottom:8px}
+.stat strong{font-size:17px;overflow-wrap:anywhere}
+#message{color:#fbbf24;text-align:center;margin:12px}
+#details{white-space:pre-wrap;line-height:1.8;color:#cbd5e1}
+footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>⚡ TRADING AI</h1>
+  <div class="subtitle">مساعدك الذكي لتحليل الأسواق</div>
+</header>
+
+<div class="card">
+  <h3>إعداد التحليل</h3>
+
+  <label>السوق / الرمز</label>
+  <input id="symbol" value="XAU/USD"
+    placeholder="مثال: EUR/USD أو BTC/USD">
+
+  <label>الإطار الزمني</label>
+  <select id="interval">
+    <option value="1min">دقيقة واحدة</option>
+    <option value="5min" selected>5 دقائق</option>
+    <option value="15min">15 دقيقة</option>
+    <option value="30min">30 دقيقة</option>
+    <option value="1h">ساعة</option>
+    <option value="4h">4 ساعات</option>
+    <option value="1day">يومي</option>
+  </select>
+
+  <button id="analyze" onclick="analyzeMarket()">
+    🔍 حلل السوق الآن
+  </button>
+  <div id="message"></div>
+</div>
+
+<div class="card result">
+  <h3>إشارة التداول</h3>
+  <div id="signal" class="signal wait">WAIT</div>
+  <div class="subtitle">السعر الحالي</div>
+  <div id="price" class="price">---</div>
+  <p id="confidence">الثقة: ---</p>
+</div>
+
+<div class="card">
+  <h3>📊 خطة الصفقة</h3>
+  <div class="grid">
+    <div class="stat">
+      <small>نقطة الدخول</small>
+      <strong id="entry">---</strong>
+    </div>
+    <div class="stat">
+      <small>وقف الخسارة</small>
+      <strong id="stop">---</strong>
+    </div>
+    <div class="stat">
+      <small>الهدف الأول</small>
+      <strong id="target1">---</strong>
+    </div>
+    <div class="stat">
+      <small>الهدف الثاني</small>
+      <strong id="target2">---</strong>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>📈 المؤشرات الفنية</h3>
+  <div class="grid">
+    <div class="stat">
+      <small>RSI</small>
+      <strong id="rsi">---</strong>
+    </div>
+    <div class="stat">
+      <small>SMA 9</small>
+      <strong id="sma9">---</strong>
+    </div>
+    <div class="stat">
+      <small>SMA 21</small>
+      <strong id="sma21">---</strong>
+    </div>
+    <div class="stat">
+      <small>MACD</small>
+      <strong id="macd">---</strong>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>🧠 تفسير التحليل</h3>
+  <div id="details">اضغط على تحليل السوق لعرض النتيجة.</div>
+</div>
+
+<footer>
+  TRADING AI · التحليل احتمالي وليس ضماناً للربح.
+  نفّذ صفقاتك بنفسك ولا تخاطر بأموال لا تستطيع خسارتها.
+</footer>
+
+</div>
+
+<script>
+const API_BASE =
+"https://noisy-lab-c8e7.aa22457239.workers.dev";
+
+function show(id,value){
+  document.getElementById(id).textContent =
+    value === null || value === undefined || value === ""
+    ? "غير متاح" : value;
+}
+
+function format(value){
+  if(value === null || value === undefined ||
+     value === "") return "غير متاح";
+  if(typeof value === "number") return value.toFixed(5);
+  return value;
+}
+
+async function analyzeMarket(){
+  const button=document.getElementById("analyze");
+  const message=document.getElementById("message");
+  const symbol=document.getElementById("symbol").value.trim();
+  const interval=document.getElementById("interval").value;
+
+  if(!symbol){
+    message.textContent="أدخل رمز السوق أولاً.";
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="⏳ جارٍ تحليل السوق...";
+  message.textContent="يتم جلب بيانات السوق وتحليلها...";
+
+  try{
+    const url=API_BASE+"/api/analyze?symbol="+
+      encodeURIComponent(symbol)+
+      "&interval="+encodeURIComponent(interval);
+
+    const response=await fetch(url);
+    const data=await response.json();
+
+    if(!response.ok || data.success===false){
+      throw new Error(data.error || "تعذر تحليل السوق");
+    }
+
+    const signal=String(data.signal || "WAIT").toUpperCase();
+    const signalElement=document.getElementById("signal");
+
+    signalElement.textContent=signal;
+    signalElement.className="signal "+
+      (signal==="BUY" ? "buy" :
+       signal==="SELL" ? "sell" : "wait");
+
+    show("price",format(data.price));
+
+    show("confidence",
+      "الثقة: "+format(data.confidence)+
+      (typeof data.confidence==="number" &&
+       data.confidence<=1 ? "%" : "%"));
+
+    show("entry",format(data.entry));
+    show("stop",format(data.stopLoss));
+    show("target1",format(data.takeProfit1));
+    show("target2",format(data.takeProfit2));
+
+    const ind=data.indicators || {};
+    show("rsi",format(ind.RSI ?? ind.rsi));
+    show("sma9",format(ind.SMA9 ?? ind.sma9));
+    show("sma21",format(ind.SMA21 ?? ind.sma21));
+    show("macd",format(ind.MACD ?? ind.macd));
+
+    const explanation =
+      data.analysis || data.explanation ||
+      data.message || data.description ||
+      "وصل التحليل بنجاح. الإشارة الحالية: "+signal;
+
+    document.getElementById("details").textContent =
+      explanation;
+
+    message.textContent="✅ اكتمل التحليل بنجاح.";
+
+  }catch(error){
+    message.textContent="حدث خطأ: "+error.message;
+    document.getElementById("details").textContent=
+      "تعذر إكمال التحليل. تحقق من الاتصال والرمز.";
+  }finally{
+    button.disabled=false;
+    button.textContent="🔍 حلل السوق الآن";
+  }
+}
+</script>
+</body>
+</html>
