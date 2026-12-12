@@ -405,7 +405,26 @@ async function analyze(){
    encodeURIComponent(symbol)+"&interval="+
    encodeURIComponent(interval);
 
-  const response=await fetch(url);
+  
+let botPassword = sessionStorage.getItem("BOT_PASSWORD");
+
+if (!botPassword) {
+  botPassword = prompt("أدخل كلمة سر GOLD TRADING AI");
+  if (!botPassword) throw new Error("يجب إدخال كلمة السر");
+  sessionStorage.setItem("BOT_PASSWORD", botPassword);
+}
+
+const response = await fetch(url, {
+  headers: {
+    "x-bot-password": botPassword
+  }
+});
+
+if (response.status === 401) {
+  sessionStorage.removeItem("BOT_PASSWORD");
+  throw new Error("كلمة السر غير صحيحة");
+}
+  
   const data=await response.json();
 
   if(!response.ok){
