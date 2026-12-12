@@ -3,238 +3,454 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRADING AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>MALIK AYARI | GOLD TRADING AI</title>
 <style>
+:root{
+ --bg:#090b10;
+ --panel:#12151d;
+ --panel2:#191d27;
+ --gold:#e8bd59;
+ --gold2:#ffdf91;
+ --muted:#a6a7ad;
+ --line:#39301e;
+ --green:#42d69b;
+ --red:#ff6676;
+ --blue:#8db9ff;
+}
 *{box-sizing:border-box}
 body{
-  margin:0;background:#0b1220;color:#f8fafc;
-  font-family:Arial,sans-serif;padding:18px
+ margin:0;
+ padding:15px;
+ background:
+ radial-gradient(ellipse at 50% -15%,#493719 0%,transparent 48%),
+ linear-gradient(150deg,#090b10,#10131b 60%,#090b10);
+ color:#f7f3e9;
+ font-family:Arial,sans-serif;
 }
-.container{max-width:650px;margin:auto}
-header{text-align:center;padding:20px 0}
-h1{color:#38bdf8;margin:8px}
-.subtitle{color:#94a3b8}
-.card{
-  background:#172235;border:1px solid #293950;
-  border-radius:16px;padding:18px;margin:14px 0
+.container{max-width:850px;margin:auto}
+.header{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ padding:30px 15px;
+ border:1px solid #92713a;
+ border-radius:23px;
+ background:linear-gradient(135deg,#292115,#11141c 65%,#302516);
+ box-shadow:0 8px 35px #0008,0 0 25px #d5a64018;
 }
-label{display:block;margin:12px 0 7px;color:#cbd5e1}
-input,select,button{
-  width:100%;padding:14px;border-radius:10px;
-  border:1px solid #40516a;background:#0d1728;
-  color:white;font-size:16px
+.header:before{
+ content:"";
+ position:absolute;
+ width:220px;height:220px;
+ border:1px solid #d7ad5228;
+ border-radius:50%;
+ top:-125px;right:-80px;
+ box-shadow:0 0 0 20px #d7ad5208,0 0 0 40px #d7ad5205;
 }
-button{
-  background:#0284c7;border:0;font-weight:bold;
-  margin-top:18px;cursor:pointer
+.crown{font-size:30px;margin-bottom:10px}
+.brand{
+ color:var(--gold2);
+ font-size:28px;
+ font-weight:900;
+ letter-spacing:2px;
+ text-shadow:0 0 18px #e8bd5970;
 }
-button:disabled{opacity:.5}
-.result{text-align:center;padding:20px}
-.signal{font-size:32px;font-weight:bold;margin:12px}
-.buy{color:#4ade80}
-.sell{color:#fb7185}
-.wait{color:#facc15}
-.price{font-size:28px;color:#38bdf8;font-weight:bold}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{
-  background:#0d1728;border-radius:10px;
-  padding:13px;text-align:center
+.main-title{
+ font-size:25px;
+ font-weight:bold;
+ margin-top:13px;
+ color:#fff8e8;
 }
-.stat small{display:block;color:#94a3b8;margin-bottom:8px}
-.stat strong{font-size:17px;overflow-wrap:anywhere}
-#message{color:#fbbf24;text-align:center;margin:12px}
-#details{white-space:pre-wrap;line-height:1.8;color:#cbd5e1}
-footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+.subtitle{color:#c6b58e;margin-top:10px;font-size:14px}
+.icons{font-size:27px;letter-spacing:8px;margin-top:20px}
+.tag{
+ display:inline-block;
+ margin-top:17px;
+ border:1px solid #92713a;
+ color:var(--gold2);
+ background:#d3a33a15;
+ border-radius:30px;
+ padding:8px 17px;
+ font-size:11px;
+ letter-spacing:1px;
+}
+.section{
+ margin-top:17px;
+ padding:18px;
+ border:1px solid var(--line);
+ border-radius:18px;
+ background:linear-gradient(145deg,#191c25,#10131b);
+ box-shadow:0 8px 24px #0004;
+}
+h2{
+ font-size:18px;
+ color:var(--gold2);
+ margin:0 0 17px;
+}
+label{display:block;color:#c9c0ad;margin:13px 0 8px;font-size:14px}
+input,select{
+ width:100%;
+ padding:14px;
+ border-radius:11px;
+ border:1px solid #51432b;
+ background:#0c1018;
+ color:#fff5dc;
+ font-size:16px;
+ outline:none;
+}
+input:focus,select:focus{
+ border-color:var(--gold);
+ box-shadow:0 0 0 3px #e8bd5918;
+}
+.quick{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:12px;
+}
+.quick button{
+ flex:1;
+ min-width:85px;
+ padding:11px 8px;
+ background:#292317;
+ border:1px solid #66502a;
+ color:var(--gold2);
+ border-radius:10px;
+}
+button{cursor:pointer;font-weight:bold}
+.quick button:active{transform:scale(.96)}
+.analyze{
+ width:100%;
+ margin-top:18px;
+ padding:16px;
+ border-radius:12px;
+ border:1px solid #ffe1a0;
+ color:#17120a;
+ font-size:17px;
+ background:linear-gradient(110deg,#a87924,#f4d47c,#b9862c);
+ box-shadow:0 5px 22px #d8a83a35;
+ transition:.2s;
+}
+.analyze:active{transform:scale(.98)}
+.analyze:disabled{opacity:.55}
+.status{
+ text-align:center;
+ color:var(--gold2);
+ font-size:13px;
+ margin-top:13px;
+ min-height:20px;
+}
+.signal{
+ padding:23px 12px;
+ text-align:center;
+ border:1px solid #594725;
+ border-radius:15px;
+ background:radial-gradient(ellipse at center,#3b2d1738,transparent 75%),#0c1018;
+}
+.signal small{color:var(--muted)}
+.signal strong{
+ display:block;
+ font-size:37px;
+ margin:12px 0;
+ letter-spacing:2px;
+}
+.buy{color:var(--green);text-shadow:0 0 18px #42d69b55}
+.sell{color:var(--red);text-shadow:0 0 18px #ff667655}
+.wait{color:var(--gold2);text-shadow:0 0 18px #e8bd5955}
+.signal-note{color:#c7bdab;font-size:13px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+}
+.metric{
+ min-width:0;
+ padding:15px 12px;
+ border:1px solid #373023;
+ border-radius:13px;
+ background:linear-gradient(145deg,#1c2029,#10141c);
+}
+.metric small{display:block;color:#b5aa94;margin-bottom:10px;font-size:12px}
+.metric strong{
+ display:block;
+ color:var(--gold2);
+ font-size:18px;
+ overflow-wrap:anywhere;
+}
+.explanation{
+ color:#e7dfce;
+ line-height:2;
+ font-size:14px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.tip{
+ padding:13px;
+ border-right:3px solid var(--gold);
+ background:#d4a43a12;
+ border-radius:9px;
+ color:#e9d7ae;
+ font-size:13px;
+ line-height:1.9;
+}
+.footer{
+ text-align:center;
+ padding:27px 10px 12px;
+ color:#aaa18e;
+ line-height:2;
+}
+.footer strong{
+ color:var(--gold2);
+ font-size:22px;
+ letter-spacing:2px;
+ text-shadow:0 0 15px #e8bd5960;
+}
+.footer-line{
+ height:1px;
+ max-width:220px;
+ margin:0 auto 18px;
+ background:linear-gradient(90deg,transparent,#b58a3d,transparent);
+}
+.warning{
+ color:#c6b58e;
+ font-size:12px;
+ line-height:1.9;
+ margin-top:14px;
+}
+@media(min-width:600px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .header,.section{animation:appear .6s ease both}
+ @keyframes appear{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+ }
+}
 </style>
 </head>
 <body>
 <div class="container">
 
-<header>
-  <h1>⚡ TRADING AI</h1>
-  <div class="subtitle">مساعدك الذكي لتحليل الأسواق</div>
+<header class="header">
+ <div class="crown">👑</div>
+ <div class="brand">MALIK AYARI</div>
+ <div class="main-title">GOLD TRADING AI</div>
+ <div class="subtitle">ذكاء التحليل • انضباط التداول • رؤية السوق</div>
+ <div class="icons">🥇 📈 💹 ₿ 💱</div>
+ <div class="tag">✦ PREMIUM MARKET INTELLIGENCE ✦</div>
 </header>
 
-<div class="card">
-  <h3>إعداد التحليل</h3>
+<section class="section">
+ <h2>🌍 لوحة اختيار الأسواق</h2>
+ <label>رمز التداول</label>
+ <input id="symbol" value="XAU/USD" placeholder="مثال: EUR/USD">
+ <div class="quick">
+  <button onclick="choose('XAU/USD')">🥇 GOLD</button>
+  <button onclick="choose('EUR/USD')">💶 EUR/USD</button>
+  <button onclick="choose('GBP/USD')">💷 GBP/USD</button>
+  <button onclick="choose('BTC/USD')">₿ BITCOIN</button>
+  <button onclick="choose('USD/JPY')">💱 USD/JPY</button>
+ </div>
+ <label>الإطار الزمني</label>
+ <select id="interval">
+  <option value="1min">1 دقيقة</option>
+  <option value="5min" selected>5 دقائق</option>
+  <option value="15min">15 دقيقة</option>
+  <option value="30min">30 دقيقة</option>
+  <option value="1h">ساعة</option>
+  <option value="4h">4 ساعات</option>
+  <option value="1day">يومي</option>
+ </select>
+ <button class="analyze" id="analyzeBtn" onclick="analyze()">
+  ✨ ابدأ التحليل الذكي
+ </button>
+ <div class="status" id="status">✦ المنصة جاهزة لاستقبال طلبك</div>
+</section>
 
-  <label>السوق / الرمز</label>
-  <input id="symbol" value="XAU/USD"
-    placeholder="مثال: EUR/USD أو BTC/USD">
+<section class="section">
+ <h2>🎯 مركز إشارات التداول</h2>
+ <div class="signal">
+  <small>القرار التحليلي الحالي</small>
+  <strong id="signal" class="wait">WAIT</strong>
+  <div class="signal-note" id="signalText">بانتظار بيانات السوق</div>
+ </div>
+</section>
 
-  <label>الإطار الزمني</label>
-  <select id="interval">
-    <option value="1min">دقيقة واحدة</option>
-    <option value="5min" selected>5 دقائق</option>
-    <option value="15min">15 دقيقة</option>
-    <option value="30min">30 دقيقة</option>
-    <option value="1h">ساعة</option>
-    <option value="4h">4 ساعات</option>
-    <option value="1day">يومي</option>
-  </select>
+<section class="section">
+ <h2>💰 بيانات السوق</h2>
+ <div class="grid">
+  <div class="metric"><small>💰 السعر الحالي</small><strong id="price">—</strong></div>
+  <div class="metric"><small>🎯 مستوى الثقة</small><strong id="confidence">—</strong></div>
+  <div class="metric"><small>📍 نقطة الدخول</small><strong id="entry">—</strong></div>
+  <div class="metric"><small>🛑 وقف الخسارة</small><strong id="stop">—</strong></div>
+  <div class="metric"><small>🥇 الهدف الأول</small><strong id="target1">—</strong></div>
+  <div class="metric"><small>🥈 الهدف الثاني</small><strong id="target2">—</strong></div>
+ </div>
+</section>
 
-  <button id="analyze" onclick="analyzeMarket()">
-    🔍 حلل السوق الآن
-  </button>
-  <div id="message"></div>
-</div>
+<section class="section">
+ <h2>📊 مختبر المؤشرات الفنية</h2>
+ <div class="grid">
+  <div class="metric"><small>RSI</small><strong id="rsi">—</strong></div>
+  <div class="metric"><small>SMA 9</small><strong id="sma9">—</strong></div>
+  <div class="metric"><small>SMA 21</small><strong id="sma21">—</strong></div>
+  <div class="metric"><small>MACD</small><strong id="macd">—</strong></div>
+ </div>
+</section>
 
-<div class="card result">
-  <h3>إشارة التداول</h3>
-  <div id="signal" class="signal wait">WAIT</div>
-  <div class="subtitle">السعر الحالي</div>
-  <div id="price" class="price">---</div>
-  <p id="confidence">الثقة: ---</p>
-</div>
+<section class="section">
+ <h2>🧠 تقرير الذكاء الاصطناعي</h2>
+ <div id="explanation" class="explanation">
+  اختر السوق والإطار الزمني، ثم ابدأ التحليل لعرض التقرير.
+ </div>
+</section>
 
-<div class="card">
-  <h3>📊 خطة الصفقة</h3>
-  <div class="grid">
-    <div class="stat">
-      <small>نقطة الدخول</small>
-      <strong id="entry">---</strong>
-    </div>
-    <div class="stat">
-      <small>وقف الخسارة</small>
-      <strong id="stop">---</strong>
-    </div>
-    <div class="stat">
-      <small>الهدف الأول</small>
-      <strong id="target1">---</strong>
-    </div>
-    <div class="stat">
-      <small>الهدف الثاني</small>
-      <strong id="target2">---</strong>
-    </div>
-  </div>
-</div>
+<section class="section">
+ <h2>🏆 عقلية المتداول المحترف</h2>
+ <div class="tip">
+  ✦ لا تطارد السعر؛ انتظر الفرصة الواضحة.<br>
+  ✦ حماية رأس المال أهم من صفقة واحدة.<br>
+  ✦ لا تدخل عندما تكون الإشارة غير واضحة.<br>
+  ✦ الانضباط والصبر جزء أساسي من النجاح.
+ </div>
+ <div class="warning">
+  ⚠️ الإشارات احتمالية وليست ضماناً للربح. قد تتأخر البيانات أو لا تتوفر لبعض الرموز. اختبر النتائج تجريبياً، ولا تخاطر بأموال لا تستطيع تحمل خسارتها.
+ </div>
+</section>
 
-<div class="card">
-  <h3>📈 المؤشرات الفنية</h3>
-  <div class="grid">
-    <div class="stat">
-      <small>RSI</small>
-      <strong id="rsi">---</strong>
-    </div>
-    <div class="stat">
-      <small>SMA 9</small>
-      <strong id="sma9">---</strong>
-    </div>
-    <div class="stat">
-      <small>SMA 21</small>
-      <strong id="sma21">---</strong>
-    </div>
-    <div class="stat">
-      <small>MACD</small>
-      <strong id="macd">---</strong>
-    </div>
-  </div>
-</div>
-
-<div class="card">
-  <h3>🧠 تفسير التحليل</h3>
-  <div id="details">اضغط على تحليل السوق لعرض النتيجة.</div>
-</div>
-
-<footer>
-  TRADING AI · التحليل احتمالي وليس ضماناً للربح.
-  نفّذ صفقاتك بنفسك ولا تخاطر بأموال لا تستطيع خسارتها.
+<footer class="footer">
+ <div class="footer-line"></div>
+ <div>DESIGNED & DEVELOPED BY</div>
+ <strong>MALIK AYARI</strong>
+ <div>GOLD TRADING AI © 2026</div>
+ <div>POWERED BY FREE GENIUS TOOLS ✦</div>
 </footer>
 
 </div>
 
 <script>
-const API_BASE =
-"https://noisy-lab-c8e7.aa22457239.workers.dev";
+const API_BASE="https://noisy-lab-c8e7.workers.dev";
 
-function show(id,value){
-  document.getElementById(id).textContent =
-    value === null || value === undefined || value === ""
-    ? "غير متاح" : value;
+function choose(s){
+ document.getElementById("symbol").value=s;
 }
 
-function format(value){
-  if(value === null || value === undefined ||
-     value === "") return "غير متاح";
-  if(typeof value === "number") return value.toFixed(5);
-  return value;
+function getValue(data,keys){
+ for(const key of keys){
+  if(data && data[key]!==undefined && data[key]!==null){
+   return data[key];
+  }
+ }
+ return null;
 }
 
-async function analyzeMarket(){
-  const button=document.getElementById("analyze");
-  const message=document.getElementById("message");
-  const symbol=document.getElementById("symbol").value.trim();
-  const interval=document.getElementById("interval").value;
+function display(id,value){
+ const el=document.getElementById(id);
+ if(value===null || value===undefined || value===""){
+  el.textContent="—";
+ }else if(typeof value==="object"){
+  el.textContent=JSON.stringify(value);
+ }else{
+  el.textContent=value;
+ }
+}
 
-  if(!symbol){
-    message.textContent="أدخل رمز السوق أولاً.";
-    return;
+function formatConfidence(value){
+ if(value===null || value===undefined || value==="")return "—";
+ let n=Number(value);
+ if(!Number.isFinite(n))return value;
+ if(n>=0 && n<=1)n*=100;
+ return n.toFixed(1)+"%";
+}
+
+function showSignal(value){
+ const el=document.getElementById("signal");
+ const note=document.getElementById("signalText");
+ const s=String(value||"WAIT").toUpperCase();
+ el.className="";
+ if(s.includes("BUY")||s.includes("CALL")){
+  el.textContent="BUY";
+  el.classList.add("buy");
+  note.textContent="📈 اتجاه صاعد محتمل — راجع شروط الدخول";
+ }else if(s.includes("SELL")||s.includes("PUT")){
+  el.textContent="SELL";
+  el.classList.add("sell");
+  note.textContent="📉 اتجاه هابط محتمل — راجع شروط الدخول";
+ }else{
+  el.textContent="WAIT";
+  el.classList.add("wait");
+  note.textContent="⏳ لا توجد فرصة واضحة — الانتظار خيار";
+ }
+}
+
+async function analyze(){
+ const symbol=document.getElementById("symbol").value.trim();
+ const interval=document.getElementById("interval").value;
+ const button=document.getElementById("analyzeBtn");
+ const status=document.getElementById("status");
+
+ if(!symbol){
+  status.textContent="اكتب رمز التداول أولاً";
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="⏳ جارٍ فحص السوق...";
+ status.textContent="جاري الاتصال بمصدر البيانات...";
+
+ try{
+  const url=API_BASE+"/api/analyze?symbol="+
+   encodeURIComponent(symbol)+"&interval="+
+   encodeURIComponent(interval);
+
+  const response=await fetch(url);
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||data.message||"تعذر جلب البيانات");
   }
 
-  button.disabled=true;
-  button.textContent="⏳ جارٍ تحليل السوق...";
-  message.textContent="يتم جلب بيانات السوق وتحليلها...";
+  const result=data.data&&typeof data.data==="object"
+   ?data.data:data;
 
-  try{
-    const url=API_BASE+"/api/analyze?symbol="+
-      encodeURIComponent(symbol)+
-      "&interval="+encodeURIComponent(interval);
+  showSignal(getValue(result,["signal","recommendation","action"]));
 
-    const response=await fetch(url);
-    const data=await response.json();
+  display("price",getValue(result,["price","currentPrice","close"]));
+  display("confidence",formatConfidence(getValue(result,["confidence","confidenceScore"])));
+  display("entry",getValue(result,["entry","entryPrice"]));
+  display("stop",getValue(result,["stopLoss","stop","sl"]));
+  display("target1",getValue(result,["takeProfit1","target1","tp1"]));
+  display("target2",getValue(result,["takeProfit2","target2","tp2"]));
+  display("rsi",getValue(result,["rsi"]));
+  display("sma9",getValue(result,["sma9","SMA9"]));
+  display("sma21",getValue(result,["sma21","SMA21"]));
+  display("macd",getValue(result,["macd","MACD"]));
 
-    if(!response.ok || data.success===false){
-      throw new Error(data.error || "تعذر تحليل السوق");
-    }
+  let explanation=getValue(result,[
+   "aiAnalysis","analysis","explanation","message","description"
+  ]);
 
-    const signal=String(data.signal || "WAIT").toUpperCase();
-    const signalElement=document.getElementById("signal");
-
-    signalElement.textContent=signal;
-    signalElement.className="signal "+
-      (signal==="BUY" ? "buy" :
-       signal==="SELL" ? "sell" : "wait");
-
-    show("price",format(data.price));
-
-    show("confidence",
-      "الثقة: "+format(data.confidence)+
-      (typeof data.confidence==="number" &&
-       data.confidence<=1 ? "%" : "%"));
-
-    show("entry",format(data.entry));
-    show("stop",format(data.stopLoss));
-    show("target1",format(data.takeProfit1));
-    show("target2",format(data.takeProfit2));
-
-    const ind=data.indicators || {};
-    show("rsi",format(ind.RSI ?? ind.rsi));
-    show("sma9",format(ind.SMA9 ?? ind.sma9));
-    show("sma21",format(ind.SMA21 ?? ind.sma21));
-    show("macd",format(ind.MACD ?? ind.macd));
-
-    const explanation =
-      data.analysis || data.explanation ||
-      data.message || data.description ||
-      "وصل التحليل بنجاح. الإشارة الحالية: "+signal;
-
-    document.getElementById("details").textContent =
-      explanation;
-
-    message.textContent="✅ اكتمل التحليل بنجاح.";
-
-  }catch(error){
-    message.textContent="حدث خطأ: "+error.message;
-    document.getElementById("details").textContent=
-      "تعذر إكمال التحليل. تحقق من الاتصال والرمز.";
-  }finally{
-    button.disabled=false;
-    button.textContent="🔍 حلل السوق الآن";
+  if(explanation&&typeof explanation==="object"){
+   explanation=JSON.stringify(explanation,null,2);
   }
+
+  document.getElementById("explanation").textContent=
+   explanation||"وصلت البيانات، لكن لم يصل تفسير نصي من الخادم.";
+
+  status.textContent="✦ اكتمل التحليل: "+symbol;
+
+ }catch(error){
+  status.textContent="تعذر التحليل: "+error.message;
+  document.getElementById("explanation").textContent=
+   "لم نتمكن من إكمال التحليل. تحقق من الإنترنت ومن عمل خادم البيانات، ثم حاول مجدداً.";
+ }finally{
+  button.disabled=false;
+  button.textContent="✨ ابدأ التحليل الذكي";
+ }
 }
 </script>
-<footer style="text-align:center;padding:18px;color:#94a3b8;font-size:14px;">
-Created by <strong style="color:#38bdf8;">MALIK AYARI</strong>
-</footer></body>
+</body>
 </html>
