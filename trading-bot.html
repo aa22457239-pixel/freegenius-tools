@@ -755,12 +755,34 @@ opacity:.30;
 </section>
 
 <script src="https://s3.tradingview.com/tv.js"></script>
-
 <script>
-(function() {
+(function () {
   function loadMalikChart() {
-    if (!window.TradingView ||
-        !document.getElementById("malikTradingViewChart")) {
-      return;
+    var chart = document.getElementById("malikTradingViewChart");
+
+    if (!window.TradingView || !chart) return;
+
+    new TradingView.widget({
+      autosize: true,
+      symbol: "OANDA:XAUUSD",
+      interval: "1",
+      timezone: "Etc/UTC",
+      theme: "dark",
+      style: "1",
+      locale: "en",
+      enable_publishing: false,
+      allow_symbol_change: true,
+      container_id: "malikTradingViewChart"
+    });
+  }
+
+  if (window.TradingView) {
+    loadMalikChart();
+  } else {
+    window.addEventListener("load", loadMalikChart);
+  }
+})();
+</script>
+
 </body>
 </html>
