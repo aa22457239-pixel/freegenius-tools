@@ -229,6 +229,74 @@ button{cursor:pointer;font-weight:bold}
   to{opacity:1;transform:translateY(0)}
  }
 }
+/* ===== MALIK AYARI FUTURISTIC LIGHTS ===== */
+
+:root {
+  --gold: #ffd700;
+  --blue: #00d9ff;
+  --purple: #bd65ff;
+}
+
+/* خلفية سوداء بإضاءة متحركة */
+body {
+  background:
+    radial-gradient(circle at 15% 15%, #493000 0%, transparent 35%),
+    radial-gradient(circle at 85% 75%, #102b49 0%, transparent 40%),
+    #050609 !important;
+  background-size: 200% 200%;
+  animation: backgroundGlow 12s ease infinite;
+}
+
+@keyframes backgroundGlow {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* إضاءة العنوان */
+.header {
+  border: 1px solid rgba(255,215,0,.5) !important;
+  box-shadow: 0 0 18px rgba(255,215,0,.2);
+  animation: headerLight 4s infinite alternate;
+}
+
+@keyframes headerLight {
+  from { box-shadow: 0 0 10px #ffd70044; }
+  to { box-shadow: 0 0 25px #00d9ff77; }
+}
+
+/* البطاقات */
+.container .section,
+.container .card,
+.container .box {
+  border: 1px solid rgba(255,215,0,.3);
+  box-shadow: 0 0 14px rgba(255,215,0,.08);
+  transition: .35s ease;
+}
+
+.container .section:hover,
+.container .card:hover,
+.container .box:hover {
+  border-color: #00d9ff;
+  box-shadow: 0 0 22px #00d9ff44;
+}
+
+/* الأزرار */
+button {
+  transition: .3s ease !important;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px #ffd70077;
+  filter: brightness(1.2);
+}
+
+/* الشارت */
+canvas {
+  filter: drop-shadow(0 0 7px #ffd70055);
+}
+
 </style>
 </head>
 <body>
