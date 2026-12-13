@@ -784,5 +784,214 @@ opacity:.30;
 })();
 </script>
 
+<style>
+/* MALIK AYARI ELITE TERMINAL */
+.elite-dashboard {
+  direction: rtl;
+  margin: 35px 12px;
+  padding: 22px;
+  border: 1px solid #b99735;
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at top, #263047 0%, #10131d 55%, #05070c 100%);
+  color: white;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 0 35px #d4a72c22;
+  overflow: hidden;
+  position: relative;
+}
+.elite-dashboard:before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #d6a52a22;
+  filter: blur(65px);
+  top: 20px;
+  left: -70px;
+  animation: eliteGlow 5s infinite alternate;
+}
+@keyframes eliteGlow {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(100px) scale(1.5); }
+}
+.elite-content { position: relative; z-index: 1; }
+.elite-title {
+  text-align: center;
+  color: #ffd75e;
+  font-size: 25px;
+  font-weight: 900;
+  text-shadow: 0 0 18px #e9b72c88;
+}
+.elite-subtitle {
+  text-align: center;
+  color: #aeb6c7;
+  margin: 10px 0 22px;
+  letter-spacing: 2px;
+}
+.elite-line {
+  height: 3px;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#675bff,#00d4c5,#f5c451);
+  margin: 18px 0;
+}
+.elite-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+.elite-card {
+  background: #ffffff09;
+  border: 1px solid #d6b54b55;
+  border-radius: 15px;
+  padding: 16px 10px;
+  text-align: center;
+}
+.elite-card small {
+  display: block;
+  color: #aab2c3;
+  margin-bottom: 9px;
+}
+.elite-card strong {
+  color: #ffdc70;
+  font-size: 17px;
+}
+.elite-status {
+  color: #54e5b2;
+  font-size: 13px;
+  text-align: center;
+  margin: 16px 0;
+}
+.elite-signal {
+  border: 1px solid #d4ad48;
+  background: linear-gradient(120deg,#171b28,#25202b);
+  border-radius: 17px;
+  padding: 18px;
+  margin-top: 15px;
+  text-align: center;
+}
+.elite-signal h3 { color: #ffd75e; }
+.elite-signal p {
+  color: #c2c8d4;
+  line-height: 1.8;
+  font-size: 14px;
+}
+.elite-candles {
+  height: 85px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  overflow: hidden;
+}
+.elite-candle {
+  width: 9px;
+  border-radius: 2px;
+  position: relative;
+  animation: candleMove 1.8s infinite alternate ease-in-out;
+}
+.elite-candle:before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 125%;
+  background: inherit;
+  left: 4px;
+  top: -12%;
+}
+.elite-up { background: #12c99a; }
+.elite-down { background: #ed5268; }
+@keyframes candleMove {
+  from { transform: scaleY(.7); }
+  to { transform: scaleY(1.15); }
+}
+.elite-footer {
+  text-align: center;
+  color: #8e97a9;
+  font-size: 12px;
+  margin-top: 22px;
+  line-height: 1.8;
+}
+@media(max-width:360px) {
+  .elite-dashboard { padding: 14px; }
+  .elite-title { font-size: 21px; }
+}
+</style>
+
+<section class="elite-dashboard">
+  <div class="elite-content">
+    <div class="elite-title">⚡ MALIK AYARI ⚡</div>
+    <div class="elite-subtitle">ELITE TRADING TERMINAL</div>
+    <div class="elite-line"></div>
+
+    <div class="elite-candles">
+      <span class="elite-candle elite-up" style="height:35px"></span>
+      <span class="elite-candle elite-down" style="height:48px"></span>
+      <span class="elite-candle elite-up" style="height:65px"></span>
+      <span class="elite-candle elite-up" style="height:40px"></span>
+      <span class="elite-candle elite-down" style="height:58px"></span>
+      <span class="elite-candle elite-up" style="height:72px"></span>
+      <span class="elite-candle elite-down" style="height:38px"></span>
+      <span class="elite-candle elite-up" style="height:60px"></span>
+      <span class="elite-candle elite-up" style="height:75px"></span>
+      <span class="elite-candle elite-down" style="height:45px"></span>
+      <span class="elite-candle elite-up" style="height:65px"></span>
+    </div>
+
+    <div class="elite-line"></div>
+    <h3 style="text-align:center;color:#ffd75e">
+      ◈ MARKET CONTROL CENTER
+    </h3>
+
+    <div class="elite-grid">
+      <div class="elite-card">
+        <small>GOLD</small>
+        <strong>XAU / USD</strong>
+      </div>
+      <div class="elite-card">
+        <small>FOREX</small>
+        <strong>EUR / USD</strong>
+      </div>
+      <div class="elite-card">
+        <small>CRYPTO</small>
+        <strong>BTC / USD</strong>
+      </div>
+      <div class="elite-card">
+        <small>MARKET TYPE</small>
+        <strong>GLOBAL</strong>
+      </div>
+    </div>
+
+    <div class="elite-status">
+      ● واجهة التحليل الاحترافية
+    </div>
+
+    <div class="elite-signal">
+      <h3>🤖 AI MARKET ANALYST</h3>
+      <p>
+        نظام مساعد لتحليل الأسواق والأخبار وحركة الأسعار.
+        <br>
+        BUY · SELL · WAIT
+        <br>
+        تحليل الاتجاه والمؤشرات وإدارة المخاطر.
+      </p>
+      <div class="elite-line"></div>
+      <p>
+        محرك التحليل يحتاج إلى ربط مصدر البيانات والذكاء الاصطناعي
+        لعرض إشارات حقيقية.
+      </p>
+    </div>
+
+    <div class="elite-footer">
+      DESIGNED BY MALIK AYARI ⚡
+      <br>
+      GOLD TRADING AI © 2026
+      <br>
+      Analysis Assistant · Manual Trading Only
+    </div>
+  </div>
+</section>
+
 </body>
 </html>
