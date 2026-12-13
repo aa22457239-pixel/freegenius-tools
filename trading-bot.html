@@ -993,5 +993,320 @@ opacity:.30;
   </div>
 </section>
 
+<style>
+/* MALIK AYARI ELITE V2 */
+#malik-v2 {
+  direction:rtl;
+  margin:25px 12px;
+  padding:18px;
+  border:1px solid #c5a348;
+  border-radius:22px;
+  color:#fff;
+  background:radial-gradient(circle at top,#202a3c,#080b12 65%);
+  font-family:Arial,sans-serif;
+  box-shadow:0 0 25px #d5ad3c22;
+}
+#malik-v2 * {box-sizing:border-box}
+#malik-v2 h2,#malik-v2 h3 {
+  color:#f6d36d;
+  text-align:center;
+}
+#malik-v2 .v2-sub {
+  text-align:center;color:#9da9bb;font-size:12px;
+}
+#malik-v2 .v2-line {
+  height:3px;margin:17px 0;
+  background:linear-gradient(90deg,#655bff,#00d4bb,#f6c451);
+  border-radius:8px;
+}
+#malik-v2 .v2-card {
+  background:#ffffff09;border:1px solid #c5a34855;
+  border-radius:14px;padding:15px;margin:13px 0;
+}
+#malik-v2 label {
+  display:block;color:#c3c9d4;font-size:13px;margin:10px 0 6px;
+}
+#malik-v2 input,#malik-v2 select {
+  width:100%;padding:12px;border-radius:9px;
+  border:1px solid #555c70;background:#0b101b;
+  color:white;font-size:15px;
+}
+#malik-v2 button {
+  border:0;border-radius:10px;padding:12px;
+  background:linear-gradient(100deg,#b88c26,#f5d777);
+  color:#17120a;font-weight:bold;width:100%;
+  margin-top:12px;font-size:14px;
+}
+#malik-v2 .v2-result {
+  color:#55e5b4;text-align:center;
+  font-weight:bold;line-height:1.8;margin-top:12px;
+}
+#malik-v2 .v2-muted {color:#9ca6b8;font-size:12px;line-height:1.7}
+#malik-v2 .v2-table {
+  width:100%;border-collapse:collapse;font-size:12px;
+}
+#malik-v2 .v2-table td,#malik-v2 .v2-table th {
+  padding:9px 4px;border-bottom:1px solid #ffffff20;
+  text-align:center;
+}
+#malik-v2 .v2-table th {color:#f5d777}
+#malik-v2 .v2-delete {
+  background:#9f3444;color:white;padding:7px;margin:0;
+}
+#malik-v2 .v2-stat {
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;
+}
+#malik-v2 .v2-stat div {
+  background:#ffffff0b;border-radius:10px;
+  padding:12px;text-align:center;
+}
+#malik-v2 .v2-stat strong {
+  display:block;color:#f5d777;margin-top:7px;
+}
+#malik-v2 .v2-voice {
+  background:#171e2c;border:1px solid #b99a48;
+  padding:14px;border-radius:12px;
+}
+</style>
+
+<section id="malik-v2">
+  <h2>⚡ MALIK AYARI</h2>
+  <div class="v2-sub">ELITE AI V2 · SMART TRADING TOOLS</div>
+  <div class="v2-line"></div>
+
+  <div class="v2-card">
+    <h3>📊 MARKET SCANNER</h3>
+    <div class="v2-stat">
+      <div>GOLD<strong>XAU / USD</strong></div>
+      <div>FOREX<strong>EUR / USD</strong></div>
+      <div>CRYPTO<strong>BTC / USD</strong></div>
+      <div>STATUS<strong>غير مربوط</strong></div>
+    </div>
+    <p class="v2-muted">
+      ماسح الأسواق ينتظر ربط مصدر الأسعار الحقيقية.
+      لن نعرض أسعاراً أو إشارات مخترعة.
+    </p>
+  </div>
+
+  <div class="v2-card">
+    <h3>📰 ECONOMIC NEWS</h3>
+    <p class="v2-muted">
+      الأخبار الاقتصادية المباشرة غير مفعّلة حالياً.
+      يلزم ربط خدمة أخبار بمحرّك البوت.
+    </p>
+    <div class="v2-result">NEWS CONNECTION: PENDING</div>
+  </div>
+
+  <div class="v2-card">
+    <h3>🛡️ حاسبة إدارة المخاطر</h3>
+    <label>رصيد الحساب</label>
+    <input id="v2-balance" type="number" min="0" placeholder="مثلاً 200">
+    <label>مبلغ الصفقة</label>
+    <input id="v2-stake" type="number" min="0" placeholder="مثلاً 2">
+    <label>نسبة العائد المتوقع %</label>
+    <input id="v2-payout" type="number" min="0" max="1000" placeholder="مثلاً 80">
+    <button id="v2-calc">احسب المخاطر</button>
+    <div id="v2-risk-result" class="v2-result">أدخل البيانات للحساب</div>
+    <p class="v2-muted">
+      الحساب يفترض أن خسارة الصفقة تساوي مبلغها،
+      وأن نسبة العائد هي الربح الصافي عند الفوز.
+    </p>
+  </div>
+
+  <div class="v2-card">
+    <h3>📒 سجل الصفقات</h3>
+    <label>السوق</label>
+    <select id="v2-market">
+      <option>XAU/USD</option>
+      <option>EUR/USD</option>
+      <option>BTC/USD</option>
+      <option>GBP/USD</option>
+      <option>OTHER</option>
+    </select>
+    <label>نوع الصفقة</label>
+    <select id="v2-type">
+      <option>CALL</option>
+      <option>PUT</option>
+    </select>
+    <label>مبلغ الصفقة</label>
+    <input id="v2-amount" type="number" min="0" placeholder="مبلغ الصفقة">
+    <label>النتيجة</label>
+    <select id="v2-outcome">
+      <option value="win">ربح</option>
+      <option value="loss">خسارة</option>
+    </select>
+    <button id="v2-add">+ أضف الصفقة</button>
+    <div class="v2-line"></div>
+    <div class="v2-stat">
+      <div>الصفقات<strong id="v2-total">0</strong></div>
+      <div>نسبة الفوز<strong id="v2-rate">0%</strong></div>
+      <div>الرابحة<strong id="v2-wins">0</strong></div>
+      <div>الخاسرة<strong id="v2-losses">0</strong></div>
+    </div>
+    <div style="overflow-x:auto;margin-top:15px">
+      <table class="v2-table">
+        <thead><tr><th>السوق</th><th>النوع</th><th>المبلغ</th><th>النتيجة</th><th>حذف</th></tr></thead>
+        <tbody id="v2-history"></tbody>
+      </table>
+    </div>
+    <button id="v2-clear" style="background:#873744;color:white">
+      حذف كل السجل
+    </button>
+    <p class="v2-muted">السجل محفوظ في هذا المتصفح على جهازك.</p>
+  </div>
+
+  <div class="v2-card">
+    <h3>🎙️ المساعد الصوتي العربي</h3>
+    <div class="v2-voice">
+      <p class="v2-muted">اضغط للاستماع إلى سؤالك باللغة العربية.</p>
+      <button id="v2-speak">🎤 ابدأ التحدث</button>
+      <div id="v2-voice-result" class="v2-result">في انتظار صوتك...</div>
+      <button id="v2-read" style="background:#263c56;color:white">
+        🔊 اقرأ النص بصوت
+      </button>
+    </div>
+    <p class="v2-muted">
+      المساعد الصوتي يحوّل كلامك إلى نص ويقرأه لك.
+      تحليل الأسئلة يحتاج ربطه بالذكاء الاصطناعي.
+    </p>
+  </div>
+
+  <div class="v2-line"></div>
+  <div class="v2-sub">DESIGNED BY MALIK AYARI ⚡ · 2026</div>
+</section>
+
+<script>
+(function(){
+  const root=document.getElementById("malik-v2");
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready="1";
+
+  const $=id=>root.querySelector("#"+id);
+
+  $("v2-calc").addEventListener("click",()=>{
+    const balance=Number($("v2-balance").value);
+    const stake=Number($("v2-stake").value);
+    const payout=Number($("v2-payout").value);
+    const out=$("v2-risk-result");
+
+    if(balance<=0 || stake<=0 || payout<0 ||
+       !Number.isFinite(balance+stake+payout)){
+      out.textContent="تحقق من الأرقام المدخلة.";
+      return;
+    }
+    const profit=stake*payout/100;
+    const percent=stake/balance*100;
+    out.innerHTML=
+      "الخسارة المحتملة: "+stake.toFixed(2)+
+      "<br>الربح الصافي المحتمل: "+profit.toFixed(2)+
+      "<br>نسبة الرصيد المعرضة للخطر: "+percent.toFixed(2)+"%";
+  });
+
+  let trades=[];
+  try {
+    trades=JSON.parse(localStorage.getItem("malikEliteTrades")||"[]");
+    if(!Array.isArray(trades)) trades=[];
+  } catch(e){ trades=[]; }
+
+  function save(){
+    try {
+      localStorage.setItem("malikEliteTrades",JSON.stringify(trades));
+    } catch(e){}
+    render();
+  }
+
+  function render(){
+    const wins=trades.filter(t=>t.outcome==="win").length;
+    const losses=trades.length-wins;
+    $("v2-total").textContent=trades.length;
+    $("v2-wins").textContent=wins;
+    $("v2-losses").textContent=losses;
+    $("v2-rate").textContent=
+      (trades.length?wins/trades.length*100:0).toFixed(1)+"%";
+
+    const body=$("v2-history");
+    body.replaceChildren();
+
+    trades.forEach((t,i)=>{
+      const tr=document.createElement("tr");
+      [t.market,t.type,String(t.amount),t.outcome==="win"?"ربح":"خسارة"]
+        .forEach(value=>{
+          const td=document.createElement("td");
+          td.textContent=value;
+          tr.appendChild(td);
+        });
+      const td=document.createElement("td");
+      const btn=document.createElement("button");
+      btn.className="v2-delete";
+      btn.textContent="×";
+      btn.addEventListener("click",()=>{
+        trades.splice(i,1);save();
+      });
+      td.appendChild(btn);
+      tr.appendChild(td);
+      body.appendChild(tr);
+    });
+  }
+
+  $("v2-add").addEventListener("click",()=>{
+    const amount=Number($("v2-amount").value);
+    if(!Number.isFinite(amount)||amount<=0){
+      alert("أدخل مبلغاً صحيحاً");return;
+    }
+    trades.unshift({
+      market:$("v2-market").value,
+      type:$("v2-type").value,
+      amount:amount,
+      outcome:$("v2-outcome").value
+    });
+    $("v2-amount").value="";
+    save();
+  });
+
+  $("v2-clear").addEventListener("click",()=>{
+    if(confirm("هل تريد حذف كل الصفقات؟")){
+      trades=[];save();
+    }
+  });
+
+  const SpeechRecognition=
+    window.SpeechRecognition||window.webkitSpeechRecognition;
+  let recognition=null;
+
+  $("v2-speak").addEventListener("click",()=>{
+    if(!SpeechRecognition){
+      $("v2-voice-result").textContent=
+        "المتصفح لا يدعم التعرف على الصوت. جرّب Chrome.";
+      return;
+    }
+    recognition=new SpeechRecognition();
+    recognition.lang="ar-TN";
+    recognition.onresult=e=>{
+      $("v2-voice-result").textContent=
+        e.results[0][0].transcript;
+    };
+    recognition.onerror=()=>{
+      $("v2-voice-result").textContent="لم يتم التعرف على الصوت.";
+    };
+    recognition.start();
+    $("v2-voice-result").textContent="أستمع إليك...";
+  });
+
+  $("v2-read").addEventListener("click",()=>{
+    const text=$("v2-voice-result").textContent;
+    if(!("speechSynthesis" in window)){
+      alert("القراءة الصوتية غير مدعومة في هذا المتصفح.");
+      return;
+    }
+    speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang="ar";
+    speechSynthesis.speak(utterance);
+  });
+
+  render();
+})();
+</script>
+
 </body>
 </html>
