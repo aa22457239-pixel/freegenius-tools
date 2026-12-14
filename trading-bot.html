@@ -1688,5 +1688,338 @@ input:focus,select:focus{
  <div class="b13-sub">GOLD TRADING AI • ELITE WORLD</div>
 </div>
 
+<!-- MALIK AYARI B13 - ELITE DESIGN -->
+<style>
+#b13-world{
+ direction:rtl;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:15px;
+ max-width:1100px;
+ margin:auto;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 50% 25%,#064b8270,transparent 45%),
+ radial-gradient(circle at 10% 60%,#a36a1235,transparent 35%),
+ #050711;
+ border:1px solid #b88b35;
+ border-radius:20px;
+ box-shadow:0 0 35px #d5a53b33;
+}
+#b13-world *{box-sizing:border-box}
+.b13-hero{
+ text-align:center;
+ padding:28px 5px;
+ position:relative;
+}
+.b13-crown{
+ font-size:45px;
+ filter:drop-shadow(0 0 15px gold);
+}
+.b13-logo{
+ font-size:clamp(26px,6vw,45px);
+ font-weight:1000;
+ background:linear-gradient(90deg,#fff0a5,#ffb900,#00d9ff,#bd79ff,#fff0a5);
+ background-size:300% 100%;
+ color:transparent;
+ background-clip:text;
+ -webkit-background-clip:text;
+ animation:b13rainbow 7s linear infinite;
+ text-shadow:0 0 20px #ffcf4b33;
+}
+.b13-subtitle{
+ color:#e9d49b;
+ letter-spacing:3px;
+ font-size:12px;
+ margin-top:10px;
+}
+.b13-line{
+ height:3px;
+ max-width:500px;
+ margin:20px auto;
+ background:linear-gradient(90deg,transparent,gold,#00d9ff,#a855f7,transparent);
+ background-size:200% 100%;
+ animation:b13rainbow 5s linear infinite;
+}
+.b13-world-nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:9px;
+ margin:15px 0 22px;
+}
+.b13-world-nav span{
+ padding:10px 13px;
+ border:1px solid #b88b35;
+ border-radius:20px;
+ background:#111827;
+ color:#ffdc82;
+ font-size:12px;
+}
+.b13-art{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin:15px 0;
+}
+.b13-art-card{
+ min-height:130px;
+ border:1px solid #bd963f;
+ border-radius:15px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:12px 5px;
+ background:linear-gradient(145deg,#20202a,#080c17);
+ box-shadow:inset 0 0 20px #e9b94b12,0 0 12px #00bfff15;
+ transition:.3s;
+}
+.b13-art-card:hover{
+ transform:translateY(-5px);
+ box-shadow:0 0 22px #00cfff66;
+}
+.b13-art-card .emoji{
+ font-size:43px;
+ filter:drop-shadow(0 0 12px #ffce54);
+}
+.b13-art-card strong{
+ color:#ffdc82;
+ font-size:13px;
+ margin-top:9px;
+}
+.b13-section-title{
+ color:#ffdc82;
+ font-size:19px;
+ margin:28px 0 14px;
+ text-shadow:0 0 12px #d9a63266;
+}
+.b13-markets{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.b13-market{
+ padding:14px 5px;
+ text-align:center;
+ background:#111a2a;
+ border:1px solid #5c512f;
+ border-radius:12px;
+}
+.b13-market b{color:#ffd76a;font-size:14px}
+.b13-market p{color:#aaa;font-size:12px;margin:7px 0 0}
+.b13-session-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.b13-session{
+ text-align:center;
+ padding:15px 5px;
+ background:linear-gradient(145deg,#14243b,#111018);
+ border:1px solid #287eaa;
+ border-radius:12px;
+}
+.b13-session strong{color:#65dfff}
+.b13-session p{font-size:12px;color:#ddd}
+.b13-platforms{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.b13-platform{
+ text-align:center;
+ padding:15px 5px;
+ background:#171722;
+ border:1px solid #a17b34;
+ border-radius:12px;
+}
+.b13-platform a{
+ color:#ffda77;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:13px;
+}
+.b13-platform p{font-size:11px;color:#aaa;line-height:1.6}
+.b13-gallery{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.b13-picture{
+ position:relative;
+ overflow:hidden;
+ border:1px solid #b88b35;
+ border-radius:14px;
+ background:#111;
+}
+.b13-picture img{
+ display:block;
+ width:100%;
+ height:175px;
+ object-fit:cover;
+ transition:.5s;
+}
+.b13-picture:hover img{transform:scale(1.08)}
+.b13-picture span{
+ position:absolute;
+ bottom:0;right:0;left:0;
+ padding:12px;
+ background:linear-gradient(transparent,#000);
+ color:#ffe19a;
+ font-weight:bold;
+ font-size:13px;
+}
+.b13-footer{
+ text-align:center;
+ color:#e8c66e;
+ padding:25px 5px 10px;
+ font-size:12px;
+ line-height:2;
+}
+@keyframes b13rainbow{
+ to{background-position:300% 0}
+}
+@media(max-width:550px){
+ .b13-art{grid-template-columns:repeat(2,1fr)}
+ .b13-markets{grid-template-columns:repeat(2,1fr)}
+ .b13-session-grid{grid-template-columns:1fr}
+ .b13-platforms{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ #b13-world *,#b13-world *::before{
+ animation:none!important;
+ transition:none!important;
+ }
+}
+</style>
+
+<section id="b13-world">
+
+ <header class="b13-hero">
+  <div class="b13-crown">👑</div>
+  <div class="b13-logo">MALIK AYARI B13</div>
+  <div class="b13-subtitle">GOLD TRADING AI</div>
+  <div class="b13-line"></div>
+  <p style="color:#ddd">🌍 ELITE TRADING EXPERIENCE 🌍</p>
+  <p style="color:#c6b47f;font-size:12px">
+   عالم الأسواق والذهب والعملات الرقمية
+  </p>
+ </header>
+
+ <nav class="b13-world-nav">
+  <span>🏠 الرئيسية</span>
+  <span>📈 الأسواق</span>
+  <span>🥇 الذهب</span>
+  <span>₿ العملات الرقمية</span>
+  <span>👑 VIP</span>
+ </nav>
+
+ <h3 class="b13-section-title">🌎 عالم التداول العالمي</h3>
+ <div class="b13-art">
+  <div class="b13-art-card">
+   <div class="emoji">🐂</div>
+   <strong>BULL MARKET</strong>
+  </div>
+  <div class="b13-art-card">
+   <div class="emoji">🐻</div>
+   <strong>BEAR MARKET</strong>
+  </div>
+  <div class="b13-art-card">
+   <div class="emoji">🌐</div>
+   <strong>GLOBAL MARKETS</strong>
+  </div>
+  <div class="b13-art-card">
+   <div class="emoji">💎</div>
+   <strong>VIP TRADING</strong>
+  </div>
+  <div class="b13-art-card">
+   <div class="emoji">₿</div>
+   <strong>CRYPTO WORLD</strong>
+  </div>
+  <div class="b13-art-card">
+   <div class="emoji">📊</div>
+   <strong>PRO CHARTS</strong>
+  </div>
+ </div>
+
+ <h3 class="b13-section-title">💱 أشهر رموز الأسواق</h3>
+ <div class="b13-markets">
+  <div class="b13-market"><b>🥇 XAU/USD</b><p>الذهب</p></div>
+  <div class="b13-market"><b>💶 EUR/USD</b><p>اليورو</p></div>
+  <div class="b13-market"><b>💷 GBP/USD</b><p>الجنيه الإسترليني</p></div>
+  <div class="b13-market"><b>💴 USD/JPY</b><p>الين الياباني</p></div>
+  <div class="b13-market"><b>₿ BTC/USD</b><p>البيتكوين</p></div>
+  <div class="b13-market"><b>Ξ ETH/USD</b><p>الإيثيريوم</p></div>
+ </div>
+
+ <h3 class="b13-section-title">🕒 جلسات الأسواق العالمية</h3>
+ <div class="b13-session-grid">
+  <div class="b13-session">
+   <strong>🌏 ASIA</strong>
+   <p>01:00 – 10:00</p>
+   <small>بتوقيت تونس تقريباً</small>
+  </div>
+  <div class="b13-session">
+   <strong>🇬🇧 LONDON</strong>
+   <p>08:00 – 17:00</p>
+   <small>بتوقيت تونس تقريباً</small>
+  </div>
+  <div class="b13-session">
+   <strong>🇺🇸 NEW YORK</strong>
+   <p>13:00 – 22:00</p>
+   <small>بتوقيت تونس تقريباً</small>
+  </div>
+ </div>
+
+ <h3 class="b13-section-title">🏦 منصات التداول والتحليل</h3>
+ <div class="b13-platforms">
+  <div class="b13-platform">
+   <div style="font-size:30px">🔵</div>
+   <a href="https://pocketoption.com/" target="_blank" rel="noopener">POCKET OPTION ↗</a>
+   <p>منصة الخيارات الرقمية</p>
+  </div>
+  <div class="b13-platform">
+   <div style="font-size:30px">📊</div>
+   <a href="https://www.metatrader5.com/" target="_blank" rel="noopener">METATRADER 5 ↗</a>
+   <p>منصة التداول والتحليل</p>
+  </div>
+  <div class="b13-platform">
+   <div style="font-size:30px">📈</div>
+   <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TRADINGVIEW ↗</a>
+   <p>الرسوم والمؤشرات الفنية</p>
+  </div>
+ </div>
+
+ <h3 class="b13-section-title">💰 صور عالم المال والثراء</h3>
+ <div class="b13-gallery">
+  <div class="b13-picture">
+   <img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?w=700" loading="lazy" alt="سبائك ذهب">
+   <span>🥇 GOLD EMPIRE</span>
+  </div>
+  <div class="b13-picture">
+   <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=700" loading="lazy" alt="بيتكوين">
+   <span>₿ CRYPTO EMPIRE</span>
+  </div>
+  <div class="b13-picture">
+   <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=700" loading="lazy" alt="أموال">
+   <span>💵 MONEY WORLD</span>
+  </div>
+  <div class="b13-picture">
+   <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=700" loading="lazy" alt="عالم العملات الرقمية">
+   <span>🚀 DIGITAL FUTURE</span>
+  </div>
+ </div>
+
+ <div class="b13-footer">
+  👑 MALIK AYARI B13
+  <br>GOLD TRADING AI
+  <br>✨ DISCIPLINE • KNOWLEDGE • EXPERIENCE ✨
+ </div>
+</section>
+<!-- END MALIK AYARI B13 DESIGN -->
+
 </body>
 </html>
