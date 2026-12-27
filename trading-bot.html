@@ -1,2025 +1,382 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b10">
+<meta name="theme-color" content="#0c0a14">
 <title>MALIK AYARI | GOLD TRADING AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#090b10;
- --panel:#12151d;
- --panel2:#191d27;
- --gold:#e8bd59;
- --gold2:#ffdf91;
- --muted:#a6a7ad;
- --line:#39301e;
- --green:#42d69b;
- --red:#ff6676;
- --blue:#8db9ff;
-}
-*{box-sizing:border-box}
-body{
- margin:0;
- padding:15px;
- background:
- radial-gradient(ellipse at 50% -15%,#493719 0%,transparent 48%),
- linear-gradient(150deg,#090b10,#10131b 60%,#090b10);
- color:#f7f3e9;
- font-family:Arial,sans-serif;
-}
-.container{max-width:850px;margin:auto}
-.header{
- position:relative;
- overflow:hidden;
- text-align:center;
- padding:30px 15px;
- border:1px solid #92713a;
- border-radius:23px;
- background:linear-gradient(135deg,#292115,#11141c 65%,#302516);
- box-shadow:0 8px 35px #0008,0 0 25px #d5a64018;
-}
-.header:before{
- content:"";
- position:absolute;
- width:220px;height:220px;
- border:1px solid #d7ad5228;
- border-radius:50%;
- top:-125px;right:-80px;
- box-shadow:0 0 0 20px #d7ad5208,0 0 0 40px #d7ad5205;
-}
-.crown{font-size:30px;margin-bottom:10px}
-.brand{
- color:var(--gold2);
- font-size:28px;
- font-weight:900;
- letter-spacing:2px;
- text-shadow:0 0 18px #e8bd5970;
-}
-.main-title{
- font-size:25px;
- font-weight:bold;
- margin-top:13px;
- color:#fff8e8;
-}
-.subtitle{color:#c6b58e;margin-top:10px;font-size:14px}
-.icons{font-size:27px;letter-spacing:8px;margin-top:20px}
-.tag{
- display:inline-block;
- margin-top:17px;
- border:1px solid #92713a;
- color:var(--gold2);
- background:#d3a33a15;
- border-radius:30px;
- padding:8px 17px;
- font-size:11px;
- letter-spacing:1px;
-}
-.section{
- margin-top:17px;
- padding:18px;
- border:1px solid var(--line);
- border-radius:18px;
- background:linear-gradient(145deg,#191c25,#10131b);
- box-shadow:0 8px 24px #0004;
-}
-h2{
- font-size:18px;
- color:var(--gold2);
- margin:0 0 17px;
-}
-label{display:block;color:#c9c0ad;margin:13px 0 8px;font-size:14px}
-input,select{
- width:100%;
- padding:14px;
- border-radius:11px;
- border:1px solid #51432b;
- background:#0c1018;
- color:#fff5dc;
- font-size:16px;
- outline:none;
-}
-input:focus,select:focus{
- border-color:var(--gold);
- box-shadow:0 0 0 3px #e8bd5918;
-}
-.quick{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- margin-top:12px;
-}
-.quick button{
- flex:1;
- min-width:85px;
- padding:11px 8px;
- background:#292317;
- border:1px solid #66502a;
- color:var(--gold2);
- border-radius:10px;
-}
-button{cursor:pointer;font-weight:bold}
-.quick button:active{transform:scale(.96)}
-.analyze{
- width:100%;
- margin-top:18px;
- padding:16px;
- border-radius:12px;
- border:1px solid #ffe1a0;
- color:#17120a;
- font-size:17px;
- background:linear-gradient(110deg,#a87924,#f4d47c,#b9862c);
- box-shadow:0 5px 22px #d8a83a35;
- transition:.2s;
-}
-.analyze:active{transform:scale(.98)}
-.analyze:disabled{opacity:.55}
-.status{
- text-align:center;
- color:var(--gold2);
- font-size:13px;
- margin-top:13px;
- min-height:20px;
-}
-.signal{
- padding:23px 12px;
- text-align:center;
- border:1px solid #594725;
- border-radius:15px;
- background:radial-gradient(ellipse at center,#3b2d1738,transparent 75%),#0c1018;
-}
-.signal small{color:var(--muted)}
-.signal strong{
- display:block;
- font-size:37px;
- margin:12px 0;
- letter-spacing:2px;
-}
-.buy{color:var(--green);text-shadow:0 0 18px #42d69b55}
-.sell{color:var(--red);text-shadow:0 0 18px #ff667655}
-.wait{color:var(--gold2);text-shadow:0 0 18px #e8bd5955}
-.signal-note{color:#c7bdab;font-size:13px}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:10px;
-}
-.metric{
- min-width:0;
- padding:15px 12px;
- border:1px solid #373023;
- border-radius:13px;
- background:linear-gradient(145deg,#1c2029,#10141c);
-}
-.metric small{display:block;color:#b5aa94;margin-bottom:10px;font-size:12px}
-.metric strong{
- display:block;
- color:var(--gold2);
- font-size:18px;
- overflow-wrap:anywhere;
-}
-.explanation{
- color:#e7dfce;
- line-height:2;
- font-size:14px;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
-}
-.tip{
- padding:13px;
- border-right:3px solid var(--gold);
- background:#d4a43a12;
- border-radius:9px;
- color:#e9d7ae;
- font-size:13px;
- line-height:1.9;
-}
-.footer{
- text-align:center;
- padding:27px 10px 12px;
- color:#aaa18e;
- line-height:2;
-}
-.footer strong{
- color:var(--gold2);
- font-size:22px;
- letter-spacing:2px;
- text-shadow:0 0 15px #e8bd5960;
-}
-.footer-line{
- height:1px;
- max-width:220px;
- margin:0 auto 18px;
- background:linear-gradient(90deg,transparent,#b58a3d,transparent);
-}
-.warning{
- color:#c6b58e;
- font-size:12px;
- line-height:1.9;
- margin-top:14px;
-}
-@media(min-width:600px){
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(prefers-reduced-motion:no-preference){
- .header,.section{animation:appear .6s ease both}
- @keyframes appear{
-  from{opacity:0;transform:translateY(9px)}
-  to{opacity:1;transform:translateY(0)}
- }
-}
-/* ===== MALIK AYARI FUTURISTIC LIGHTS ===== */
-
-:root {
-  --gold: #ffd700;
-  --blue: #00d9ff;
-  --purple: #bd65ff;
-}
-
-/* خلفية سوداء بإضاءة متحركة */
-body {
-  background:
-    radial-gradient(circle at 15% 15%, #493000 0%, transparent 35%),
-    radial-gradient(circle at 85% 75%, #102b49 0%, transparent 40%),
-    #050609 !important;
-  background-size: 200% 200%;
-  animation: backgroundGlow 12s ease infinite;
-}
-
-@keyframes backgroundGlow {
-  0% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-  100% { background-position: 0% 0%; }
-}
-
-/* إضاءة العنوان */
-.header {
-  border: 1px solid rgba(255,215,0,.5) !important;
-  box-shadow: 0 0 18px rgba(255,215,0,.2);
-  animation: headerLight 4s infinite alternate;
-}
-
-@keyframes headerLight {
-  from { box-shadow: 0 0 10px #ffd70044; }
-  to { box-shadow: 0 0 25px #00d9ff77; }
-}
-
-/* البطاقات */
-.container .section,
-.container .card,
-.container .box {
-  border: 1px solid rgba(255,215,0,.3);
-  box-shadow: 0 0 14px rgba(255,215,0,.08);
-  transition: .35s ease;
-}
-
-.container .section:hover,
-.container .card:hover,
-.container .box:hover {
-  border-color: #00d9ff;
-  box-shadow: 0 0 22px #00d9ff44;
-}
-
-/* الأزرار */
-button {
-  transition: .3s ease !important;
-}
-
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 18px #ffd70077;
-  filter: brightness(1.2);
-}
-
-/* الشارت */
-canvas {
-  filter: drop-shadow(0 0 7px #ffd70055);
-}
-
+:root{--bg:#0c0a14;--panel:#16121f;--line:#3a2f45;--gold:#f2c14e;--text:#f8f1e4;--muted:#b4a9bd;--buy:#35e0a1;--sell:#ff5c77}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(ellipse at 50% -10%,#4a3311,transparent 55%),var(--bg);color:var(--text);font-family:Cairo,Tahoma,sans-serif;line-height:1.8;padding:16px}
+main{max-width:1000px;margin:auto;display:grid;gap:16px}
+header{text-align:center;padding:24px 0 8px}
+h1{font:700 clamp(36px,10vw,72px)/1.2 "Reem Kufi",Cairo,sans-serif;direction:ltr;background:linear-gradient(100deg,#9c6b16 20%,#ffeaa6 45%,#c8912a 60%,#ffeaa6 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+header p{color:var(--muted)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+h2{font-size:18px;color:var(--gold);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button,input,select{font:inherit;color:var(--text);border-radius:12px;border:1px solid var(--line);background:#0e0b16;padding:11px 14px}
+button{cursor:pointer;font-weight:600;transition:transform .2s,box-shadow .2s,border-color .2s}
+button:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 6px 18px #f2c14e33}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chips button{flex:1;min-width:95px;direction:ltr}
+.chips button[aria-pressed=true]{background:var(--gold);color:#1b1304;border-color:var(--gold)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+label{font-size:13px;color:var(--muted)}
+.fields input,.fields select{width:100%;display:block}
+#go{width:100%;margin-top:16px;padding:16px;font-size:19px;font-weight:800;color:#1b1304;border:0;background:linear-gradient(110deg,#b47d1c,#ffe08a,#c8912a)}
+#go:disabled{opacity:.6;cursor:wait}
+#status{text-align:center;color:var(--muted);margin-top:8px}
+.hero{text-align:center;border-width:2px;transition:border-color .4s,box-shadow .4s}
+#signal{display:block;font:700 clamp(64px,20vw,120px)/1.15 "Reem Kufi",sans-serif;color:var(--gold);text-shadow:0 0 35px currentColor}
+.hero[data-s=BUY]{border-color:var(--buy);box-shadow:0 0 40px #35e0a144}
+.hero[data-s=SELL]{border-color:var(--sell);box-shadow:0 0 40px #ff5c7744}
+.hero[data-s=BUY] #signal{color:var(--buy)}
+.hero[data-s=SELL] #signal{color:var(--sell)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin-top:14px;text-align:center}
+@media(min-width:640px){.grid{grid-template-columns:repeat(5,1fr)}}
+.grid div{background:#0e0b16;padding:12px 6px;color:var(--muted);font-size:13px}
+.grid b{display:block;font-size:19px;color:var(--text);direction:ltr;overflow-wrap:anywhere}
+#chart{height:clamp(360px,65vh,540px);display:grid;place-items:center;color:var(--muted)}
+#report{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.25}
+.lights{display:flex;justify-content:space-between;direction:ltr;margin:8px 0}
+.lights i{width:10px;height:10px;border-radius:50%;background:#f2c14e;box-shadow:0 0 14px 4px #f2c14e;animation:hue 3s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+section{position:relative}
+section::before{content:"";position:absolute;top:-1px;left:18px;right:18px;height:3px;background:linear-gradient(90deg,#f2c14e,#00d9ff,#bd65ff,#f2c14e);animation:hue 4s linear infinite}
+#go{box-shadow:0 0 28px #f2c14e88}
+.arena{direction:ltr;height:96px;position:relative;overflow:hidden;font-size:60px;border-bottom:2px solid var(--line)}
+.arena span{position:absolute;bottom:0;animation:charge 2.4s ease-in-out infinite alternate}
+.bull{left:4%;filter:drop-shadow(0 0 14px var(--buy))}
+.bear{right:4%;filter:drop-shadow(0 0 14px var(--sell));--d:-1}
+.bull b{display:block;transform:scaleX(-1)}
+.arena b{font-weight:400}
+@keyframes charge{to{transform:translate(calc(var(--d,1)*22vw),-10px) rotate(calc(var(--d,1)*7deg))}}
+.icons{font-size:28px;letter-spacing:8px}
+ul{padding-inline-start:20px}
+#sessions{display:flex;flex-wrap:wrap;gap:8px}
+#sessions span{flex:1;min-width:120px;text-align:center;padding:10px;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
+#sessions span.on{border-color:var(--buy);color:var(--buy);box-shadow:0 0 18px #35e0a166}
+.fx{position:fixed;top:-50px;font-size:30px;pointer-events:none;animation:fall 2.5s ease-in forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+#lot{font-size:22px;color:var(--gold);margin-top:10px}
+/* black steel and gold */
+:root{--bg:#000;--panel:#0d0d0e;--line:#2b2a27;--gold:#d4a84b;--text:#ece8df;--muted:#99958c}
+body{background:linear-gradient(180deg,#17130a,#000 420px) #000}
+header{border-bottom:1px solid var(--gold);padding-bottom:20px}
+h1{letter-spacing:6px}
+section,button,input,select,#sessions span,.grid{border-radius:2px}
+section{background:linear-gradient(160deg,#141416,#08080a);box-shadow:0 18px 40px #000}
+section::before{left:0;right:auto;width:35%;height:2px;background:linear-gradient(90deg,var(--gold),transparent);animation:none}
+h2{border-inline-start:4px solid var(--gold);padding-inline-start:10px;color:var(--text)}
+#go{clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);letter-spacing:1px;box-shadow:none}
+.hero{border-color:#5a4a26}
+#signal{letter-spacing:8px}
+#bg{opacity:.14!important}
+/* colors back */
+body{background:radial-gradient(circle at 10% 8%,#4a3300,transparent 35%),radial-gradient(circle at 90% 45%,#0b2f55,transparent 40%),radial-gradient(circle at 20% 90%,#35104f,transparent 40%),#030306}
+section::before{width:auto;right:0;height:3px;background:linear-gradient(90deg,#f2c14e,#00d9ff,#bd65ff,#35e0a1,#f2c14e);animation:hue 6s linear infinite}
+section{border-color:#3d3560;box-shadow:0 0 22px #00d9ff18,0 18px 40px #000}
+h2{border-color:#00d9ff}
+.art{width:100%;height:110px;display:block;margin-top:10px}
+#board{width:100%;aspect-ratio:2/1;min-height:260px;background:#07070c;border:1px solid var(--line);touch-action:none;cursor:crosshair;display:block}
+.chips button[data-t][aria-pressed=true]{background:#00d9ff;border-color:#00d9ff}
+textarea{width:100%;min-height:80px;font:inherit;color:var(--text);background:#0e0b16;border:1px solid var(--line);padding:10px;margin-top:10px}
+.checks label{display:block;font-size:15px;color:var(--text)}
+table{width:100%;border-collapse:collapse;text-align:center;margin-top:10px}
+td{border-bottom:1px solid var(--line);padding:6px}
+.scroll{overflow-x:auto}
+.tv{height:420px;direction:ltr}
+.name{position:relative;overflow:hidden;padding:30px 10px;border:2px solid var(--gold);background:repeating-linear-gradient(135deg,#f2c14e12 0 2px,transparent 2px 14px),radial-gradient(ellipse,#4a3510,#0a0804 75%);box-shadow:0 0 40px #f2c14e44,inset 0 0 40px #000}
+.name h1{position:relative}
+.coins{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:center;font-size:54px;color:#f2c14e2b;direction:ltr}
+.coins i{font-style:normal;animation:float 5s ease-in-out infinite alternate}
+.coins i:nth-child(even){animation-delay:-5s}
+@keyframes float{from{transform:translateY(-35px)}to{transform:translateY(35px)}}
+#slogan{font-size:20px;font-weight:800;color:var(--gold);min-height:2.2em;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="container">
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+<header><div class="name"><div class="coins" aria-hidden="true"><i>₿</i><i>Ξ</i><i>$</i><i>€</i><i>£</i><i>¥</i><i>₮</i></div><h1>MALIK AYARI</h1></div><div id="slogan"></div><p>GOLD TRADING AI، رؤية السوق بانضباط</p><p>ذكاء التحليل وانضباط التداول</p><svg class="art" viewBox="0 0 470 110" aria-hidden="true"><path d="M30 54v46" stroke="#35e0a1"/><rect x="23" y="66" width="14" height="22" fill="#35e0a1"/><path d="M75 46v44" stroke="#35e0a1"/><rect x="68" y="58" width="14" height="20" fill="#35e0a1"/><path d="M120 50v40" stroke="#ff5c77"/><rect x="113" y="62" width="14" height="16" fill="#ff5c77"/><path d="M165 34v52" stroke="#35e0a1"/><rect x="158" y="46" width="14" height="28" fill="#35e0a1"/><path d="M210 28v42" stroke="#35e0a1"/><rect x="203" y="40" width="14" height="18" fill="#35e0a1"/><path d="M255 36v38" stroke="#ff5c77"/><rect x="248" y="48" width="14" height="14" fill="#ff5c77"/><path d="M300 16v54" stroke="#35e0a1"/><rect x="293" y="28" width="14" height="30" fill="#35e0a1"/><path d="M345 8v44" stroke="#35e0a1"/><rect x="338" y="20" width="14" height="20" fill="#35e0a1"/><path d="M390 14v40" stroke="#ff5c77"/><rect x="383" y="26" width="14" height="16" fill="#ff5c77"/><path d="M435 2v50" stroke="#35e0a1"/><rect x="428" y="14" width="14" height="26" fill="#35e0a1"/><path d="M10 100L460 22" stroke="#00d9ff" stroke-width="2" stroke-dasharray="7 6" fill="none"/></svg></header>
 
-<header class="header">
- <div class="crown">👑</div>
- <div class="brand">MALIK AYARI</div>
- <div class="main-title">GOLD TRADING AI</div>
- <div class="subtitle">ذكاء التحليل • انضباط التداول • رؤية السوق</div>
- <div class="icons">🥇 📈 💹 ₿ 💱</div>
- <div class="tag">✦ PREMIUM MARKET INTELLIGENCE ✦</div>
-</header>
-
-<section class="section">
- <h2>🌍 لوحة اختيار الأسواق</h2>
- <label>رمز التداول</label>
- <input id="symbol" value="XAU/USD" placeholder="مثال: EUR/USD">
- <div class="quick">
-  <button onclick="choose('XAU/USD')">🥇 GOLD</button>
-  <button onclick="choose('EUR/USD')">💶 EUR/USD</button>
-  <button onclick="choose('GBP/USD')">💷 GBP/USD</button>
-  <button onclick="choose('BTC/USD')">₿ BITCOIN</button>
-  <button onclick="choose('USD/JPY')">💱 USD/JPY</button>
+<section>
+ <div class="chips" id="chips"></div>
+ <div class="fields">
+  <label>رمز التداول<input id="symbol" value="XAU/USD" dir="ltr"></label>
+  <label>الإطار الزمني<select id="interval">
+   <option value="1min">1 دقيقة</option><option value="5min" selected>5 دقائق</option><option value="15min">15 دقيقة</option><option value="30min">30 دقيقة</option><option value="1h">ساعة</option><option value="4h">4 ساعات</option><option value="1day">يومي</option>
+  </select></label>
+  <label>كلمة السر<input id="pass" type="password" dir="ltr" autocomplete="current-password"></label>
  </div>
- <label>الإطار الزمني</label>
- <select id="interval">
-  <option value="1min">1 دقيقة</option>
-  <option value="5min" selected>5 دقائق</option>
-  <option value="15min">15 دقيقة</option>
-  <option value="30min">30 دقيقة</option>
-  <option value="1h">ساعة</option>
-  <option value="4h">4 ساعات</option>
-  <option value="1day">يومي</option>
- </select>
- <button class="analyze" id="analyzeBtn" onclick="analyze()">
-  ✨ ابدأ التحليل الذكي
- </button>
- <div class="status" id="status">✦ المنصة جاهزة لاستقبال طلبك</div>
+ <button id="go">ابدأ التحليل</button>
+ <p id="status" role="status">اختر السوق ثم اضغط ابدأ التحليل</p>
 </section>
 
-<section class="section">
- <h2>🎯 مركز إشارات التداول</h2>
- <div class="signal">
-  <small>القرار التحليلي الحالي</small>
-  <strong id="signal" class="wait">WAIT</strong>
-  <div class="signal-note" id="signalText">بانتظار بيانات السوق</div>
- </div>
-</section>
+<section><h2>جلسات السوق الآن</h2><div id="sessions"></div></section>
 
-<section class="section">
- <h2>💰 بيانات السوق</h2>
+<section class="hero" id="hero">
+ <span id="signal">WAIT</span>
+ <p id="note">بانتظار بيانات السوق</p>
  <div class="grid">
-  <div class="metric"><small>💰 السعر الحالي</small><strong id="price">—</strong></div>
-  <div class="metric"><small>🎯 مستوى الثقة</small><strong id="confidence">—</strong></div>
-  <div class="metric"><small>📍 نقطة الدخول</small><strong id="entry">—</strong></div>
-  <div class="metric"><small>🛑 وقف الخسارة</small><strong id="stop">—</strong></div>
-  <div class="metric"><small>🥇 الهدف الأول</small><strong id="target1">—</strong></div>
-  <div class="metric"><small>🥈 الهدف الثاني</small><strong id="target2">—</strong></div>
+  <div>السعر الحالي<b id="price">—</b></div>
+  <div>الثقة<b id="confidence">—</b></div>
+  <div>الدخول<b id="entry">—</b></div>
+  <div>وقف الخسارة<b id="stop">—</b></div>
+  <div>الهدف الأول<b id="target1">—</b></div>
+  <div>الهدف الثاني<b id="target2">—</b></div>
+  <div>RSI<b id="rsi">—</b></div>
+  <div>SMA 9<b id="sma9">—</b></div>
+  <div>SMA 21<b id="sma21">—</b></div>
+  <div>MACD<b id="macd">—</b></div>
  </div>
 </section>
 
-<section class="section">
- <h2>📊 مختبر المؤشرات الفنية</h2>
- <div class="grid">
-  <div class="metric"><small>RSI</small><strong id="rsi">—</strong></div>
-  <div class="metric"><small>SMA 9</small><strong id="sma9">—</strong></div>
-  <div class="metric"><small>SMA 21</small><strong id="sma21">—</strong></div>
-  <div class="metric"><small>MACD</small><strong id="macd">—</strong></div>
- </div>
-</section>
+<section><h2>حاسبة حجم صفقة الذهب</h2>
+<div class="fields">
+ <label>رأس المال بالدولار<input id="cap" type="number" min="0" dir="ltr"></label>
+ <label>المخاطرة %<input id="risk" type="number" value="1" min="0.1" step="0.1" dir="ltr"></label>
+ <label>سعر الدخول<input id="cin" type="number" dir="ltr"></label>
+ <label>وقف الخسارة<input id="csl" type="number" dir="ltr"></label>
+</div><p id="lot" role="status"></p></section>
 
-<section class="section">
- <h2>🧠 تقرير الذكاء الاصطناعي</h2>
- <div id="explanation" class="explanation">
-  اختر السوق والإطار الزمني، ثم ابدأ التحليل لعرض التقرير.
- </div>
-</section>
+<section><h2>لوحة رسم الصفقات</h2>
+<div class="chips" id="tools"><button data-t="pen" aria-pressed="true">قلم</button><button data-t="line" aria-pressed="false">خط اتجاه</button><button data-t="entry" aria-pressed="false">خط الدخول</button><button data-t="stop" aria-pressed="false">وقف الخسارة</button><button data-t="target" aria-pressed="false">الهدف</button><button id="undo">تراجع</button><button id="clear">مسح الكل</button><button id="save">حفظ صورة</button></div>
+<canvas id="board" width="1000" height="500" aria-label="لوحة رسم"></canvas></section>
 
-<section class="section">
- <h2>🏆 عقلية المتداول المحترف</h2>
- <div class="tip">
-  ✦ لا تطارد السعر؛ انتظر الفرصة الواضحة.<br>
-  ✦ حماية رأس المال أهم من صفقة واحدة.<br>
-  ✦ لا تدخل عندما تكون الإشارة غير واضحة.<br>
-  ✦ الانضباط والصبر جزء أساسي من النجاح.
- </div>
- <div class="warning">
-  ⚠️ الإشارات احتمالية وليست ضماناً للربح. قد تتأخر البيانات أو لا تتوفر لبعض الرموز. اختبر النتائج تجريبياً، ولا تخاطر بأموال لا تستطيع تحمل خسارتها.
- </div>
-</section>
-
-<footer class="footer">
- <div class="footer-line"></div>
- <div>DESIGNED & DEVELOPED BY</div>
- <strong>MALIK AYARI</strong>
- <div>GOLD TRADING AI © 2026</div>
- <div>POWERED BY FREE GENIUS TOOLS ✦</div>
-</footer>
-
+<section><h2>خطة الصفقة</h2>
+<div class="fields">
+ <label>الدخول<input id="pe" type="number" dir="ltr"></label>
+ <label>وقف الخسارة<input id="ps" type="number" dir="ltr"></label>
+ <label>الهدف<input id="pt" type="number" dir="ltr"></label>
 </div>
+<p id="rr" role="status">أدخل الأسعار الثلاثة لحساب العائد مقابل المخاطرة</p>
+<div class="checks">
+ <label><input type="checkbox"> الاتجاه واضح على إطار أكبر</label>
+ <label><input type="checkbox"> وقف الخسارة محدد قبل الدخول</label>
+ <label><input type="checkbox"> راجعت مواعيد الأخبار الاقتصادية</label>
+ <label><input type="checkbox"> المخاطرة لا تتجاوز حدي</label>
+</div>
+<textarea id="notes" placeholder="ملاحظاتك: سبب الدخول، ما الذي يلغي الفكرة…" aria-label="ملاحظات"></textarea></section>
+
+<section><h2>دفتر الصفقات</h2>
+<div class="fields"><label>النتيجة بوحدة R (مثال: 2 أو -1)<input id="jr" type="number" step="any" dir="ltr" ></label><label>حد الخسارة اليومي R<input id="jmax" type="number" step="any" dir="ltr" value="3" min="0"></label>
+<label>ملاحظة<input id="jn"></label></div>
+<div class="chips" style="margin-top:10px"><button id="jadd">أضف الصفقة</button><button id="jundo">احذف الأخيرة</button><button id="jcsv">تصدير CSV</button></div>
+<p id="jstats" role="status"></p><div class="scroll"><table id="jtable"></table></div></section>
+
+<section><h2>نقاط الارتكاز</h2>
+<div class="fields"><label>أعلى أمس<input id="ph" type="number" step="any" dir="ltr" ></label><label>أدنى أمس<input id="pl" type="number" step="any" dir="ltr" ></label><label>إغلاق أمس<input id="pc" type="number" step="any" dir="ltr" ></label></div><p id="pivot" dir="ltr"></p></section>
+
+<section><h2>مستويات فيبوناتشي</h2>
+<div class="fields"><label>بداية الحركة<input id="fa" type="number" step="any" dir="ltr" ></label><label>نهاية الحركة<input id="fb" type="number" step="any" dir="ltr" ></label></div><p id="fib" dir="ltr"></p></section>
+
+<section><h2>المؤشر الفني للذهب</h2><div class="tv" data-w="technical-analysis"></div></section>
+<section><h2>التقويم الاقتصادي</h2><div class="tv" data-w="events"></div></section>
+<section><h2>أخبار السوق</h2><div class="tv" data-w="timeline"></div></section>
+
+<section><h2>شعارات المتداول</h2><ul id="slogans"><li>الانضباط أثمن من الذهب</li><li>احمِ رأس مالك أولاً</li><li>الصبر صفقة رابحة</li><li>خطّط لصفقتك ثم نفّذ خطتك</li><li>لا تطارد السوق</li><li>الخسارة الصغيرة قرار القوي</li><li>لا صفقة خير من صفقة سيئة</li><li>عقل هادئ ويد ثابتة</li><li>القوة في التحكم بالنفس</li><li>تعلّم من كل صفقة</li><li>الطمع يأكل الأرباح</li><li>الثبات يصنع المحترف</li><li>لا تنتقم من السوق</li><li>وقف الخسارة درعك</li><li>الجودة قبل الكثرة</li><li>سجّل وراجع وتطوّر</li></ul></section>
+
+<section><h2>سجل الإشارات</h2><ul id="log"></ul>
+<div class="chips"><button id="sound" aria-pressed="false">تنبيه صوتي</button></div></section>
+
+<section><h2>الشارت المباشر</h2><div id="chart">جارٍ تحميل الشارت…</div></section>
+<section><h2>تقرير التحليل</h2><p id="report">سيظهر التقرير هنا بعد التحليل.</p></section>
+<section><h2>قواعد المتداول</h2><ul><li>لا تطارد السعر، وانتظر الفرصة الواضحة.</li><li>حماية رأس المال أهم من صفقة واحدة.</li><li>لا تدخل عندما تكون الإشارة غير واضحة.</li><li>الانضباط والصبر جزء أساسي من النجاح.</li></ul></section>
+<footer>الإشارات احتمالية ولا تضمن الربح، وقد تتأخر البيانات. لا تخاطر بما لا تتحمل خسارته.<br>تصميم وتطوير MALIK AYARI © 2026، الشارت من TradingView<br>POWERED BY FREE GENIUS TOOLS</footer>
+</main>
 
 <script>
-const API_BASE="https://noisy-lab-c8e7.aa22457239.workers.dev";
+const API="https://noisy-lab-c8e7.aa22457239.workers.dev";
+const $=id=>document.getElementById(id);
+const FIELDS={price:["price","currentPrice","close"],confidence:["confidence","confidenceScore"],entry:["entry","entryPrice"],stop:["stopLoss","stop","sl"],target1:["takeProfit1","target1","tp1"],target2:["takeProfit2","target2","tp2"],rsi:["rsi"],sma9:["sma9","SMA9"],sma21:["sma21","SMA21"],macd:["macd","MACD"]};
+const pick=(o,keys)=>keys.map(k=>o?.[k]).find(v=>v!=null&&v!=="");
+const text=v=>v==null?"—":typeof v==="object"?JSON.stringify(v):v;
+let run=0;
 
-function choose(s){
- document.getElementById("symbol").value=s;
+function setSignal(s,note){
+ $("hero").dataset.s=s;$("signal").textContent=s;$("note").textContent=note;
 }
-function getValue(data,keys){
- for(const key of keys){
-  if(data && data[key]!==undefined && data[key]!==null){
-   return data[key];
-  }
+function reset(){
+ run++;
+ $("cin").value=$("csl").value="";calc();
+ setSignal("WAIT","بانتظار بيانات السوق");
+ for(const id in FIELDS)$(id).textContent="—";
+ $("report").textContent="سيظهر التقرير هنا بعد التحليل.";
+ $("go").disabled=false;$("go").textContent="ابدأ التحليل";
+ $("status").textContent="اضغط ابدأ التحليل";
+}
+function chart(){
+ if(!window.TradingView)return;
+ const s=$("symbol").value.trim().toUpperCase().replace("/","");
+ const symbol=["BTCUSD","ETHUSD","SOLUSD","BNBUSD","XRPUSD","ADAUSD","DOGEUSD"].includes(s)?"BINANCE:"+s+"T":["XAUUSD","EURUSD","GBPUSD","USDJPY"].includes(s)?"OANDA:"+s:s;
+ const interval={"1min":"1","5min":"5","15min":"15","30min":"30","1h":"60","4h":"240","1day":"D"}[$("interval").value];
+ $("chart").textContent="";
+ new TradingView.widget({container_id:"chart",symbol,interval,autosize:true,theme:"dark",style:"1",locale:"en",timezone:"Etc/UTC",hide_side_toolbar:false,studies:["RSI@tv-basicstudies","MACD@tv-basicstudies"]});
+}
+function changed(){
+ const s=$("symbol").value.trim().toUpperCase();
+ [...$("chips").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));
+ reset();chart();
+}
+for(const [s,n] of [["XAU/USD","الذهب"],["EUR/USD","EUR/USD"],["GBP/USD","GBP/USD"],["BTC/USD","بيتكوين"],["USD/JPY","USD/JPY"],["ETH/USD","Ξ ETH"],["SOL/USD","SOL"],["BNB/USD","BNB"],["XRP/USD","XRP"],["ADA/USD","ADA"],["DOGE/USD","DOGE"]]){
+ const b=document.createElement("button");
+ b.textContent=n;b.dataset.s=s;b.setAttribute("aria-pressed",s==="XAU/USD");
+ b.onclick=()=>{$("symbol").value=s;changed()};
+ $("chips").append(b);
+}
+$("symbol").onchange=$("interval").onchange=changed;
+
+function calc(){
+ const cap=+$("cap").value,risk=+$("risk").value,a=+$("cin").value,b=+$("csl").value,d=Math.abs(a-b);
+ if($("symbol").value.trim().toUpperCase()!=="XAU/USD"){$("lot").textContent="الحاسبة للذهب XAU/USD فقط";return}
+ if(!(cap>0&&risk>0&&a>0&&b>0&&d>0)){$("lot").textContent="أدخل رأس المال وسعر الدخول ووقف الخسارة";return}
+ const lot=Math.floor(cap*risk/100/(d*100)*100)/100;
+ $("lot").textContent=lot>=.01?`الحجم: ${lot.toFixed(2)} لوت، بافتراض أن اللوت 100 أونصة (دون العمولة والانزلاق)`:"المخاطرة المحددة أصغر من أقل حجم (0.01 لوت)";
+}
+["cap","risk","cin","csl"].forEach(i=>$(i).oninput=calc);calc();
+
+let audio;
+$("sound").onclick=()=>{const on=$("sound").getAttribute("aria-pressed")!=="true";$("sound").setAttribute("aria-pressed",on);if(on){audio=audio||new AudioContext();audio.resume()}};
+function celebrate(symbol,r){
+ const s=$("hero").dataset.s;
+ const li=document.createElement("li");
+ li.textContent=`${new Date().toLocaleTimeString("en-GB")} | ${symbol} | ${$("interval").value} | ${s} | ${$("price").textContent}`;
+ li.dir="ltr";$("log").prepend(li);
+ if($("log").children.length>8)$("log").lastChild.remove();
+ $("cin").value=parseFloat(pick(r,FIELDS.entry))||"";$("csl").value=parseFloat(pick(r,FIELDS.stop))||"";calc();
+ if(s==="WAIT")return;
+ if($("sound").getAttribute("aria-pressed")==="true"){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=s==="BUY"?880:330;g.gain.value=.1;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.4)}
+ $("hero").animate([{filter:"brightness(2.2)"},{filter:"brightness(1)"}],900);
+}
+
+function sessions(){
+ $("sessions").textContent="";
+ for(const [n,z] of [["سيدني","Australia/Sydney"],["طوكيو","Asia/Tokyo"],["لندن","Europe/London"],["نيويورك","America/New_York"]]){
+  const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:z,weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(v=>[v.type,v.value]));
+  const open=!["Sat","Sun"].includes(p.weekday)&&+p.hour>=8&&+p.hour<17;
+  const e=document.createElement("span");e.className=open?"on":"";
+  e.textContent=`${n} ${p.hour}:${p.minute} ${open?"مفتوحة":"مغلقة"}`;$("sessions").append(e);
  }
- return null;
 }
+sessions();setInterval(sessions,30000);
 
-function display(id,value){
- const el=document.getElementById(id);
- if(value===null || value===undefined || value===""){
-  el.textContent="—";
- }else if(typeof value==="object"){
-  el.textContent=JSON.stringify(value);
- }else{
-  el.textContent=value;
- }
-}
-
-function formatConfidence(value){
- if(value===null || value===undefined || value==="")return "—";
- let n=Number(value);
- if(!Number.isFinite(n))return value;
- if(n>=0 && n<=1)n*=100;
- return n.toFixed(1)+"%";
-}
-
-function showSignal(value){
- const el=document.getElementById("signal");
- const note=document.getElementById("signalText");
- const s=String(value||"WAIT").toUpperCase();
- el.className="";
- if(s.includes("BUY")||s.includes("CALL")){
-  el.textContent="BUY";
-  el.classList.add("buy");
-  note.textContent="📈 اتجاه صاعد محتمل — راجع شروط الدخول";
- }else if(s.includes("SELL")||s.includes("PUT")){
-  el.textContent="SELL";
-  el.classList.add("sell");
-  note.textContent="📉 اتجاه هابط محتمل — راجع شروط الدخول";
- }else{
-  el.textContent="WAIT";
-  el.classList.add("wait");
-  note.textContent="⏳ لا توجد فرصة واضحة — الانتظار خيار";
- }
-}
-
-async function analyze(){
- const symbol=document.getElementById("symbol").value.trim();
- const interval=document.getElementById("interval").value;
- const button=document.getElementById("analyzeBtn");
- const status=document.getElementById("status");
-
- if(!symbol){
-  status.textContent="اكتب رمز التداول أولاً";
-  return;
- }
-
- button.disabled=true;
- button.textContent="⏳ جارٍ فحص السوق...";
- status.textContent="جاري الاتصال بمصدر البيانات...";
-
+$("go").onclick=async()=>{
+ const symbol=$("symbol").value.trim(),password=$("pass").value;
+ reset();
+ if(!symbol||!password){$("status").textContent="اكتب رمز التداول وكلمة السر أولاً";return}
+ const mine=run;
+ $("go").disabled=true;$("go").textContent="جارٍ فحص السوق…";
+ $("status").textContent="جارٍ الاتصال بمصدر البيانات…";
  try{
-  const url=API_BASE+"/api/analyze?symbol="+
-   encodeURIComponent(symbol)+"&interval="+
-   encodeURIComponent(interval);
-
-  
-let botPassword = sessionStorage.getItem("BOT_PASSWORD");
-
-if (!botPassword) {
-  botPassword = prompt("أدخل كلمة سر GOLD TRADING AI");
-  if (!botPassword) throw new Error("يجب إدخال كلمة السر");
-  sessionStorage.setItem("BOT_PASSWORD", botPassword);
-}
-
-const response = await fetch(url, {
-  headers: {
-    "x-bot-password": botPassword
+  const res=await fetch(`${API}/api/analyze?symbol=${encodeURIComponent(symbol)}&interval=${$("interval").value}`,{headers:{"x-bot-password":password},signal:AbortSignal.timeout(30000)});
+  if(res.status===401)throw new Error("كلمة السر غير صحيحة");
+  const data=await res.json().catch(()=>null);
+  if(!res.ok||!data)throw new Error(data?.error||data?.message||"تعذر جلب البيانات");
+  if(mine!==run)return;
+  const r=data.data&&typeof data.data==="object"?data.data:data;
+  const s=String(pick(r,["signal","recommendation","action"])||"").toUpperCase();
+  if(/BUY|CALL/.test(s))setSignal("BUY","اتجاه صاعد محتمل، راجع شروط الدخول");
+  else if(/SELL|PUT/.test(s))setSignal("SELL","اتجاه هابط محتمل، راجع شروط الدخول");
+  else setSignal("WAIT","لا توجد فرصة واضحة، الانتظار خيار");
+  for(const id in FIELDS){
+   let v=pick(r,FIELDS[id]);
+   if(id==="confidence"&&v!=null&&Number.isFinite(+v))v=(+v<=1?v*100:+v).toFixed(1)+"%";
+   $(id).textContent=text(v);
   }
-});
-
-if (response.status === 401) {
-  sessionStorage.removeItem("BOT_PASSWORD");
-  throw new Error("كلمة السر غير صحيحة");
-}
-  
-  const data=await response.json();
-
-  if(!response.ok){
-   throw new Error(data.error||data.message||"تعذر جلب البيانات");
-  }
-
-  const result=data.data&&typeof data.data==="object"
-   ?data.data:data;
-
-  showSignal(getValue(result,["signal","recommendation","action"]));
-
-  display("price",getValue(result,["price","currentPrice","close"]));
-  display("confidence",formatConfidence(getValue(result,["confidence","confidenceScore"])));
-  display("entry",getValue(result,["entry","entryPrice"]));
-  display("stop",getValue(result,["stopLoss","stop","sl"]));
-  display("target1",getValue(result,["takeProfit1","target1","tp1"]));
-  display("target2",getValue(result,["takeProfit2","target2","tp2"]));
-  display("rsi",getValue(result,["rsi"]));
-  display("sma9",getValue(result,["sma9","SMA9"]));
-  display("sma21",getValue(result,["sma21","SMA21"]));
-  display("macd",getValue(result,["macd","MACD"]));
-
-  let explanation=getValue(result,[
-   "aiAnalysis","analysis","explanation","message","description"
-  ]);
-
-  if(explanation&&typeof explanation==="object"){
-   explanation=JSON.stringify(explanation,null,2);
-  }
-
-  document.getElementById("explanation").textContent=
-   explanation||"وصلت البيانات، لكن لم يصل تفسير نصي من الخادم.";
-
-  status.textContent="✦ اكتمل التحليل: "+symbol;
-
- }catch(error){
-  status.textContent="تعذر التحليل: "+error.message;
-  document.getElementById("explanation").textContent=
-   "لم نتمكن من إكمال التحليل. تحقق من الإنترنت ومن عمل خادم البيانات، ثم حاول مجدداً.";
+  const report=pick(r,["aiAnalysis","analysis","explanation","message","description"]);
+  $("report").textContent=report?text(report):"وصلت البيانات دون تفسير نصي.";
+  $("status").textContent="اكتمل تحليل "+symbol;
+  celebrate(symbol,r);
+ }catch(e){
+  if(mine===run)$("status").textContent="تعذر التحليل: "+e.message;
  }finally{
-  button.disabled=false;
-  button.textContent="✨ ابدأ التحليل الذكي";
+  if(mine===run){$("go").disabled=false;$("go").textContent="ابدأ التحليل"}
+ }
+};
+</script>
+<script src="https://s3.tradingview.com/tv.js" onload="chart()" onerror="document.getElementById('chart').textContent='تعذر تحميل الشارت، تحقق من الاتصال'"></script>
+<script>
+(()=>{const c=document.getElementById("bg"),x=c.getContext("2d");let a=[],y=0,last=0;
+const add=()=>{const o=y||innerHeight*.55;y=Math.max(80,Math.min(innerHeight-80,o+(Math.random()-.5)*40));a.push([o,y])};
+const size=()=>{c.width=innerWidth;c.height=innerHeight;a=[];for(let i=0;i<innerWidth/14;i++)add()};
+const draw=t=>{if(t-last>150){last=t;a.shift();add();x.clearRect(0,0,c.width,c.height);
+a.forEach(([o,n],i)=>{x.fillStyle=n<o?"#35e0a1":"#ff5c77";const top=Math.min(o,n),h=Math.abs(n-o)+3;x.fillRect(i*14+6,top-12,2,h+24);x.fillRect(i*14+3,top,8,h)})}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(draw)};
+addEventListener("resize",size);size();draw(200)})();
+</script>
+<script>
+(()=>{const g=id=>document.getElementById(id),c=g("board"),x=c.getContext("2d");
+const COL={pen:"#f8f1e4",line:"#00d9ff",entry:"#f2c14e",stop:"#ff5c77",target:"#35e0a1"},NAME={entry:"دخول",stop:"وقف",target:"هدف"};
+let shapes=[],tool="pen",cur=null;
+const load=k=>{try{return localStorage.getItem(k)}catch{return null}},store=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+try{shapes=JSON.parse(load("board"))||[]}catch{}
+function draw(){
+ x.fillStyle="#07070c";x.fillRect(0,0,1000,500);x.strokeStyle="#ffffff14";x.lineWidth=1;x.beginPath();
+ for(let i=50;i<1000;i+=50){x.moveTo(i,0);x.lineTo(i,500);x.moveTo(0,i);x.lineTo(1000,i)}x.stroke();
+ for(const s of cur?[...shapes,cur]:shapes){
+  x.strokeStyle=x.fillStyle=COL[s.t];x.lineWidth=3;x.beginPath();
+  if(NAME[s.t]){const y=s.p.at(-1)[1];x.moveTo(0,y);x.lineTo(1000,y);x.font="22px Cairo";x.fillText(NAME[s.t],940,y-8)}
+  else s.p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));
+  x.stroke();
  }
 }
+const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*1000/r.width,(e.clientY-r.top)*500/r.height]};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);cur={t:tool,p:[pos(e)]};draw()};
+c.onpointermove=e=>{if(!cur)return;if(tool==="pen")cur.p.push(pos(e));else cur.p[1]=pos(e);draw()};
+c.onpointerup=c.onpointercancel=()=>{if(!cur)return;shapes.push(cur);cur=null;store("board",JSON.stringify(shapes));draw()};
+g("tools").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.t){tool=b.dataset.t;document.querySelectorAll("[data-t]").forEach(o=>o.setAttribute("aria-pressed",o===b));return}
+ if(b.id==="save"){const a=document.createElement("a");a.download="trade-plan.png";a.href=c.toDataURL();a.click();return}
+ if(b.id==="undo")shapes.pop();else shapes=[];
+ store("board",JSON.stringify(shapes));draw()};
+g("notes").value=load("notes")||"";g("notes").oninput=()=>store("notes",g("notes").value);
+["pe","ps","pt"].forEach(i=>g(i).oninput=()=>{
+ const e=+g("pe").value,s=+g("ps").value,t=+g("pt").value;
+ g("rr").textContent=!(e>0&&s>0&&t>0)?"أدخل الأسعار الثلاثة لحساب العائد مقابل المخاطرة":
+ (s<e&&t>e)||(s>e&&t<e)?`${t>e?"شراء":"بيع"}، العائد مقابل المخاطرة 1 : ${(Math.abs(t-e)/Math.abs(e-s)).toFixed(2)}`:"تحقق من الأسعار: الوقف والهدف يجب أن يكونا على جهتين متعاكستين من الدخول";
+});
+draw()})();
 </script>
- 
-<!-- MALIK AYARI - ANIMATED CANDLE BACKGROUND -->
-<canvas id="marketAnimation" style="
-position:fixed;
-inset:0;
-width:100%;
-height:100%;
-z-index:0;
-pointer-events:none;
-opacity:.30;
-"></canvas>
-
-<style>
-.container {
-  position:relative;
-  z-index:1;
-}
-</style>
-
 <script>
-(() => {
-  const canvas = document.getElementById("marketAnimation");
-  const ctx = canvas.getContext("2d");
+(()=>{const g=id=>document.getElementById(id),n=id=>g(id).value===""?NaN:+g(id).value;
+let J=[];try{J=JSON.parse(localStorage.getItem("journal"))||[]}catch{}
+const day=()=>new Date().toLocaleDateString("en-CA"),sum=a=>a.reduce((s,t)=>s+t.r,0);
+function show(){
+ const w=J.filter(t=>t.r>0).length,today=sum(J.filter(t=>t.d===day())),max=n("jmax");
+ g("jstats").textContent=J.length?`الصفقات: ${J.length}، نسبة الربح: ${(w/J.length*100).toFixed(0)}%، الصافي: ${sum(J).toFixed(2)}R، المتوسط: ${(sum(J)/J.length).toFixed(2)}R، اليوم: ${today.toFixed(2)}R${max>0&&today<=-max?" — بلغت حد الخسارة، توقف عن التداول اليوم":""}`:"لا توجد صفقات بعد، أضف أول نتيجة";
+ g("jtable").textContent="";
+ J.slice(-10).reverse().forEach(t=>{const tr=g("jtable").insertRow();[t.d,t.s,t.r+"R",t.n].forEach(v=>tr.insertCell().textContent=v)});
+}
+const save=()=>{try{localStorage.setItem("journal",JSON.stringify(J))}catch{}show()};
+g("jadd").onclick=()=>{const r=n("jr");if(!Number.isFinite(r))return;J.push({d:day(),s:g("symbol").value,r,n:g("jn").value});g("jr").value=g("jn").value="";save()};
+g("jundo").onclick=()=>{J.pop();save()};g("jmax").oninput=show;
+g("jcsv").onclick=()=>{const q=v=>`"${String(v).replace(/^[=+@]|^-(?!\d)/,"'$&").replace(/"/g,'""')}"`;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeffdate,symbol,R,note\n"+J.map(t=>[t.d,t.s,t.r,t.n].map(q).join(",")).join("\n")],{type:"text/csv"}));a.download="journal.csv";a.click()};
+show();
 
-  let candles = [];
-  let width, height, lastTime = 0;
+["ph","pl","pc"].forEach(i=>g(i).oninput=()=>{const H=n("ph"),L=n("pl"),C=n("pc");
+ if(!(H>=L&&C>=L&&C<=H)){g("pivot").textContent="";return}
+ const P=(H+L+C)/3;g("pivot").textContent=[["R2",P+H-L],["R1",2*P-L],["P",P],["S1",2*P-H],["S2",P-H+L]].map(([k,v])=>`${k}: ${v.toFixed(2)}`).join("  |  ")});
+["fa","fb"].forEach(i=>g(i).oninput=()=>{const a=n("fa"),b=n("fb");
+ g("fib").textContent=Number.isFinite(a)&&Number.isFinite(b)?[.236,.382,.5,.618,.786].map(k=>`${(k*100).toFixed(1)}%: ${(b-(b-a)*k).toFixed(2)}`).join("  |  "):""});
 
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    candles = [];
-    let price = height * .55;
-    for (let i = 0; i < Math.ceil(width / 13) + 3; i++) {
-      const open = price;
-      price += (Math.random() - .49) * 30;
-      candles.push({
-        open,
-        close: price,
-        high: Math.min(open, price) - Math.random() * 18,
-        low: Math.max(open, price) + Math.random() * 18
-      });
-    }
-  }
-
-  function draw(time) {
-    requestAnimationFrame(draw);
-    if (time - lastTime < 45) return;
-    lastTime = time;
-
-    ctx.clearRect(0, 0, width, height);
-
-    // شبكة الخلفية
-    ctx.strokeStyle = "rgba(255,215,0,.09)";
-    ctx.lineWidth = 1;
-    for (let x = 0; x < width; x += 45) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
-      ctx.stroke();
-    }
-
-    for (let y = 0; y < height; y += 45) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(width, y);
-      ctx.stroke();
-    }
-
-    // تحريك الشموع
-    candles.shift();
-    const previous = candles[candles.length - 1];
-    const open = previous.close;
-    const close = open + (Math.random() - .5) * 28;
-
-    candles.push({
-      open,
-      close,
-      high: Math.min(open, close) - Math.random() * 15,
-      low: Math.max(open, close) + Math.random() * 15
-    });
-
-    candles.forEach((c, i) => {
-      const x = i * 13 + 5;
-      const rising = c.close < c.open;
-      const color = rising ? "#00e5a0" : "#ff5364";
-
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = color;
-      ctx.strokeStyle = color;
-      ctx.fillStyle = color;
-      ctx.lineWidth = 2;
-
-      ctx.beginPath();
-      ctx.moveTo(x, c.high);
-      ctx.lineTo(x, c.low);
-      ctx.stroke();
-
-      const top = Math.min(c.open, c.close);
-      const bodyHeight = Math.max(3, Math.abs(c.close - c.open));
-
-      ctx.fillRect(x - 4, top, 8, bodyHeight);
-    });
-
-    ctx.shadowBlur = 0;
-  }
-
-  window.addEventListener("resize", resize);
-  resize();
-  requestAnimationFrame(draw);
+const base={colorTheme:"dark",isTransparent:true,width:"100%",height:420,locale:"ar_AE"};
+const extra={"technical-analysis":{symbol:"OANDA:XAUUSD",interval:"15m"},events:{importanceFilter:"0,1",countryFilter:"us,eu,gb,jp,cn"},timeline:{feedMode:"symbol",symbol:"OANDA:XAUUSD"}};
+document.querySelectorAll("[data-w]").forEach(d=>{const s=document.createElement("script");s.src=`https://s3.tradingview.com/external-embedding/embed-widget-${d.dataset.w}.js`;s.async=true;s.textContent=JSON.stringify({...base,...extra[d.dataset.w]});d.append(s)});
 })();
 </script>
-
-<!-- MALIK AYARI ULTIMATE TRADING TERMINAL -->
-
-<style>
-.ultimate-terminal {
-  position: relative;
-  z-index: 2;
-  margin: 22px 0;
-  padding: 16px;
-  border: 1px solid rgba(255,215,0,.45);
-  border-radius: 20px;
-  background: linear-gradient(145deg,#11151e,#050608);
-  box-shadow: 0 0 25px #ffd70020;
-  color: white;
-  overflow: hidden;
-}
-
-.ultimate-terminal h2 {
-  color: #ffd700;
-  text-align: center;
-  letter-spacing: 1px;
-  text-shadow: 0 0 14px #ffd70088;
-}
-
-.terminal-subtitle {
-  text-align: center;
-  color: #9da9bb;
-  font-size: 12px;
-  margin-bottom: 16px;
-}
-
-.terminal-light {
-  height: 3px;
-  border-radius: 5px;
-  background: linear-gradient(90deg,
-    #ffd700,#00d9ff,#a855f7,#ffd700);
-  background-size: 300% 100%;
-  animation: terminalFlow 5s linear infinite;
-  margin: 14px 0;
-}
-
-@keyframes terminalFlow {
-  to { background-position: 300% 0; }
-}
-
-.terminal-chart {
-  width: 100%;
-  height: 480px;
-  border: 1px solid #343b49;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #080b12;
-}
-
-.terminal-label {
-  color: #ffd700;
-  font-size: 13px;
-  margin: 14px 0 8px;
-}
-
-.terminal-note {
-  color: #8995a8;
-  font-size: 11px;
-  text-align: center;
-  line-height: 1.7;
-}
-
-@media(max-width:600px) {
-  .terminal-chart { height: 390px; }
-  .ultimate-terminal { padding: 11px; }
-}
-</style>
-
-<section class="ultimate-terminal">
-  <h2>⚡ MALIK AYARI</h2>
-  <div class="terminal-subtitle">
-    ULTIMATE TRADING TERMINAL
-  </div>
-
-  <div class="terminal-light"></div>
-
-  <div class="terminal-label">
-    🟡 GOLD / USD — LIVE MARKET CHART
-  </div>
-
-  <div class="terminal-chart">
-    <div id="malikTradingViewChart"
-      style="width:100%;height:100%">
-    </div>
-  </div>
-
-  <div class="terminal-light"></div>
-
-  <div class="terminal-note">
-    Powered by TradingView<br>
-    Market data may be delayed depending on the provider.
-    This chart is for market analysis, not an automatic trade signal.
-  </div>
-</section>
-
-<script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-(function () {
-  function loadMalikChart() {
-    var chart = document.getElementById("malikTradingViewChart");
-
-    if (!window.TradingView || !chart) return;
-
-    new TradingView.widget({
-      autosize: true,
-      symbol: "OANDA:XAUUSD",
-      interval: "1",
-      timezone: "Etc/UTC",
-      theme: "dark",
-      style: "1",
-      locale: "en",
-      enable_publishing: false,
-      allow_symbol_change: true,
-      container_id: "malikTradingViewChart"
-    });
-  }
-
-  if (window.TradingView) {
-    loadMalikChart();
-  } else {
-    window.addEventListener("load", loadMalikChart);
-  }
-})();
+(()=>{const all=[...document.querySelectorAll("#slogans li")],el=document.getElementById("slogan");let i=0;
+const next=()=>el.textContent="« "+all[i++%all.length].textContent+" »";next();setInterval(next,4000)})();
 </script>
-
-<style>
-/* MALIK AYARI ELITE TERMINAL */
-.elite-dashboard {
-  direction: rtl;
-  margin: 35px 12px;
-  padding: 22px;
-  border: 1px solid #b99735;
-  border-radius: 25px;
-  background:
-    radial-gradient(ellipse at top, #263047 0%, #10131d 55%, #05070c 100%);
-  color: white;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 0 35px #d4a72c22;
-  overflow: hidden;
-  position: relative;
-}
-.elite-dashboard:before {
-  content: "";
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: #d6a52a22;
-  filter: blur(65px);
-  top: 20px;
-  left: -70px;
-  animation: eliteGlow 5s infinite alternate;
-}
-@keyframes eliteGlow {
-  from { transform: translateY(0) scale(1); }
-  to { transform: translateY(100px) scale(1.5); }
-}
-.elite-content { position: relative; z-index: 1; }
-.elite-title {
-  text-align: center;
-  color: #ffd75e;
-  font-size: 25px;
-  font-weight: 900;
-  text-shadow: 0 0 18px #e9b72c88;
-}
-.elite-subtitle {
-  text-align: center;
-  color: #aeb6c7;
-  margin: 10px 0 22px;
-  letter-spacing: 2px;
-}
-.elite-line {
-  height: 3px;
-  border-radius: 10px;
-  background: linear-gradient(90deg,#675bff,#00d4c5,#f5c451);
-  margin: 18px 0;
-}
-.elite-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 12px;
-}
-.elite-card {
-  background: #ffffff09;
-  border: 1px solid #d6b54b55;
-  border-radius: 15px;
-  padding: 16px 10px;
-  text-align: center;
-}
-.elite-card small {
-  display: block;
-  color: #aab2c3;
-  margin-bottom: 9px;
-}
-.elite-card strong {
-  color: #ffdc70;
-  font-size: 17px;
-}
-.elite-status {
-  color: #54e5b2;
-  font-size: 13px;
-  text-align: center;
-  margin: 16px 0;
-}
-.elite-signal {
-  border: 1px solid #d4ad48;
-  background: linear-gradient(120deg,#171b28,#25202b);
-  border-radius: 17px;
-  padding: 18px;
-  margin-top: 15px;
-  text-align: center;
-}
-.elite-signal h3 { color: #ffd75e; }
-.elite-signal p {
-  color: #c2c8d4;
-  line-height: 1.8;
-  font-size: 14px;
-}
-.elite-candles {
-  height: 85px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 9px;
-  overflow: hidden;
-}
-.elite-candle {
-  width: 9px;
-  border-radius: 2px;
-  position: relative;
-  animation: candleMove 1.8s infinite alternate ease-in-out;
-}
-.elite-candle:before {
-  content: "";
-  position: absolute;
-  width: 2px;
-  height: 125%;
-  background: inherit;
-  left: 4px;
-  top: -12%;
-}
-.elite-up { background: #12c99a; }
-.elite-down { background: #ed5268; }
-@keyframes candleMove {
-  from { transform: scaleY(.7); }
-  to { transform: scaleY(1.15); }
-}
-.elite-footer {
-  text-align: center;
-  color: #8e97a9;
-  font-size: 12px;
-  margin-top: 22px;
-  line-height: 1.8;
-}
-@media(max-width:360px) {
-  .elite-dashboard { padding: 14px; }
-  .elite-title { font-size: 21px; }
-}
-</style>
-
-<section class="elite-dashboard">
-  <div class="elite-content">
-    <div class="elite-title">⚡ MALIK AYARI ⚡</div>
-    <div class="elite-subtitle">ELITE TRADING TERMINAL</div>
-    <div class="elite-line"></div>
-
-    <div class="elite-candles">
-      <span class="elite-candle elite-up" style="height:35px"></span>
-      <span class="elite-candle elite-down" style="height:48px"></span>
-      <span class="elite-candle elite-up" style="height:65px"></span>
-      <span class="elite-candle elite-up" style="height:40px"></span>
-      <span class="elite-candle elite-down" style="height:58px"></span>
-      <span class="elite-candle elite-up" style="height:72px"></span>
-      <span class="elite-candle elite-down" style="height:38px"></span>
-      <span class="elite-candle elite-up" style="height:60px"></span>
-      <span class="elite-candle elite-up" style="height:75px"></span>
-      <span class="elite-candle elite-down" style="height:45px"></span>
-      <span class="elite-candle elite-up" style="height:65px"></span>
-    </div>
-
-    <div class="elite-line"></div>
-    <h3 style="text-align:center;color:#ffd75e">
-      ◈ MARKET CONTROL CENTER
-    </h3>
-
-    <div class="elite-grid">
-      <div class="elite-card">
-        <small>GOLD</small>
-        <strong>XAU / USD</strong>
-      </div>
-      <div class="elite-card">
-        <small>FOREX</small>
-        <strong>EUR / USD</strong>
-      </div>
-      <div class="elite-card">
-        <small>CRYPTO</small>
-        <strong>BTC / USD</strong>
-      </div>
-      <div class="elite-card">
-        <small>MARKET TYPE</small>
-        <strong>GLOBAL</strong>
-      </div>
-    </div>
-
-    <div class="elite-status">
-      ● واجهة التحليل الاحترافية
-    </div>
-
-    <div class="elite-signal">
-      <h3>🤖 AI MARKET ANALYST</h3>
-      <p>
-        نظام مساعد لتحليل الأسواق والأخبار وحركة الأسعار.
-        <br>
-        BUY · SELL · WAIT
-        <br>
-        تحليل الاتجاه والمؤشرات وإدارة المخاطر.
-      </p>
-      <div class="elite-line"></div>
-      <p>
-        محرك التحليل يحتاج إلى ربط مصدر البيانات والذكاء الاصطناعي
-        لعرض إشارات حقيقية.
-      </p>
-    </div>
-
-    <div class="elite-footer">
-      DESIGNED BY MALIK AYARI ⚡
-      <br>
-      GOLD TRADING AI © 2026
-      <br>
-      Analysis Assistant · Manual Trading Only
-    </div>
-  </div>
-</section>
-
-<style>
-/* MALIK AYARI ELITE V2 */
-#malik-v2 {
-  direction:rtl;
-  margin:25px 12px;
-  padding:18px;
-  border:1px solid #c5a348;
-  border-radius:22px;
-  color:#fff;
-  background:radial-gradient(circle at top,#202a3c,#080b12 65%);
-  font-family:Arial,sans-serif;
-  box-shadow:0 0 25px #d5ad3c22;
-}
-#malik-v2 * {box-sizing:border-box}
-#malik-v2 h2,#malik-v2 h3 {
-  color:#f6d36d;
-  text-align:center;
-}
-#malik-v2 .v2-sub {
-  text-align:center;color:#9da9bb;font-size:12px;
-}
-#malik-v2 .v2-line {
-  height:3px;margin:17px 0;
-  background:linear-gradient(90deg,#655bff,#00d4bb,#f6c451);
-  border-radius:8px;
-}
-#malik-v2 .v2-card {
-  background:#ffffff09;border:1px solid #c5a34855;
-  border-radius:14px;padding:15px;margin:13px 0;
-}
-#malik-v2 label {
-  display:block;color:#c3c9d4;font-size:13px;margin:10px 0 6px;
-}
-#malik-v2 input,#malik-v2 select {
-  width:100%;padding:12px;border-radius:9px;
-  border:1px solid #555c70;background:#0b101b;
-  color:white;font-size:15px;
-}
-#malik-v2 button {
-  border:0;border-radius:10px;padding:12px;
-  background:linear-gradient(100deg,#b88c26,#f5d777);
-  color:#17120a;font-weight:bold;width:100%;
-  margin-top:12px;font-size:14px;
-}
-#malik-v2 .v2-result {
-  color:#55e5b4;text-align:center;
-  font-weight:bold;line-height:1.8;margin-top:12px;
-}
-#malik-v2 .v2-muted {color:#9ca6b8;font-size:12px;line-height:1.7}
-#malik-v2 .v2-table {
-  width:100%;border-collapse:collapse;font-size:12px;
-}
-#malik-v2 .v2-table td,#malik-v2 .v2-table th {
-  padding:9px 4px;border-bottom:1px solid #ffffff20;
-  text-align:center;
-}
-#malik-v2 .v2-table th {color:#f5d777}
-#malik-v2 .v2-delete {
-  background:#9f3444;color:white;padding:7px;margin:0;
-}
-#malik-v2 .v2-stat {
-  display:grid;grid-template-columns:1fr 1fr;gap:9px;
-}
-#malik-v2 .v2-stat div {
-  background:#ffffff0b;border-radius:10px;
-  padding:12px;text-align:center;
-}
-#malik-v2 .v2-stat strong {
-  display:block;color:#f5d777;margin-top:7px;
-}
-#malik-v2 .v2-voice {
-  background:#171e2c;border:1px solid #b99a48;
-  padding:14px;border-radius:12px;
-}
-</style>
-
-<section id="malik-v2">
-  <h2>⚡ MALIK AYARI</h2>
-  <div class="v2-sub">ELITE AI V2 · SMART TRADING TOOLS</div>
-  <div class="v2-line"></div>
-
-  <div class="v2-card">
-    <h3>📊 MARKET SCANNER</h3>
-    <div class="v2-stat">
-      <div>GOLD<strong>XAU / USD</strong></div>
-      <div>FOREX<strong>EUR / USD</strong></div>
-      <div>CRYPTO<strong>BTC / USD</strong></div>
-      <div>STATUS<strong>غير مربوط</strong></div>
-    </div>
-    <p class="v2-muted">
-      ماسح الأسواق ينتظر ربط مصدر الأسعار الحقيقية.
-      لن نعرض أسعاراً أو إشارات مخترعة.
-    </p>
-  </div>
-
-  <div class="v2-card">
-    <h3>📰 ECONOMIC NEWS</h3>
-    <p class="v2-muted">
-      الأخبار الاقتصادية المباشرة غير مفعّلة حالياً.
-      يلزم ربط خدمة أخبار بمحرّك البوت.
-    </p>
-    <div class="v2-result">NEWS CONNECTION: PENDING</div>
-  </div>
-
-  <div class="v2-card">
-    <h3>🛡️ حاسبة إدارة المخاطر</h3>
-    <label>رصيد الحساب</label>
-    <input id="v2-balance" type="number" min="0" placeholder="مثلاً 200">
-    <label>مبلغ الصفقة</label>
-    <input id="v2-stake" type="number" min="0" placeholder="مثلاً 2">
-    <label>نسبة العائد المتوقع %</label>
-    <input id="v2-payout" type="number" min="0" max="1000" placeholder="مثلاً 80">
-    <button id="v2-calc">احسب المخاطر</button>
-    <div id="v2-risk-result" class="v2-result">أدخل البيانات للحساب</div>
-    <p class="v2-muted">
-      الحساب يفترض أن خسارة الصفقة تساوي مبلغها،
-      وأن نسبة العائد هي الربح الصافي عند الفوز.
-    </p>
-  </div>
-
-  <div class="v2-card">
-    <h3>📒 سجل الصفقات</h3>
-    <label>السوق</label>
-    <select id="v2-market">
-      <option>XAU/USD</option>
-      <option>EUR/USD</option>
-      <option>BTC/USD</option>
-      <option>GBP/USD</option>
-      <option>OTHER</option>
-    </select>
-    <label>نوع الصفقة</label>
-    <select id="v2-type">
-      <option>CALL</option>
-      <option>PUT</option>
-    </select>
-    <label>مبلغ الصفقة</label>
-    <input id="v2-amount" type="number" min="0" placeholder="مبلغ الصفقة">
-    <label>النتيجة</label>
-    <select id="v2-outcome">
-      <option value="win">ربح</option>
-      <option value="loss">خسارة</option>
-    </select>
-    <button id="v2-add">+ أضف الصفقة</button>
-    <div class="v2-line"></div>
-    <div class="v2-stat">
-      <div>الصفقات<strong id="v2-total">0</strong></div>
-      <div>نسبة الفوز<strong id="v2-rate">0%</strong></div>
-      <div>الرابحة<strong id="v2-wins">0</strong></div>
-      <div>الخاسرة<strong id="v2-losses">0</strong></div>
-    </div>
-    <div style="overflow-x:auto;margin-top:15px">
-      <table class="v2-table">
-        <thead><tr><th>السوق</th><th>النوع</th><th>المبلغ</th><th>النتيجة</th><th>حذف</th></tr></thead>
-        <tbody id="v2-history"></tbody>
-      </table>
-    </div>
-    <button id="v2-clear" style="background:#873744;color:white">
-      حذف كل السجل
-    </button>
-    <p class="v2-muted">السجل محفوظ في هذا المتصفح على جهازك.</p>
-  </div>
-
-  <div class="v2-card">
-    <h3>🎙️ المساعد الصوتي العربي</h3>
-    <div class="v2-voice">
-      <p class="v2-muted">اضغط للاستماع إلى سؤالك باللغة العربية.</p>
-      <button id="v2-speak">🎤 ابدأ التحدث</button>
-      <div id="v2-voice-result" class="v2-result">في انتظار صوتك...</div>
-      <button id="v2-read" style="background:#263c56;color:white">
-        🔊 اقرأ النص بصوت
-      </button>
-    </div>
-    <p class="v2-muted">
-      المساعد الصوتي يحوّل كلامك إلى نص ويقرأه لك.
-      تحليل الأسئلة يحتاج ربطه بالذكاء الاصطناعي.
-    </p>
-  </div>
-
-  <div class="v2-line"></div>
-  <div class="v2-sub">DESIGNED BY MALIK AYARI ⚡ · 2026</div>
-</section>
-
-<script>
-(function(){
-  const root=document.getElementById("malik-v2");
-  if(!root || root.dataset.ready) return;
-  root.dataset.ready="1";
-
-  const $=id=>root.querySelector("#"+id);
-
-  $("v2-calc").addEventListener("click",()=>{
-    const balance=Number($("v2-balance").value);
-    const stake=Number($("v2-stake").value);
-    const payout=Number($("v2-payout").value);
-    const out=$("v2-risk-result");
-
-    if(balance<=0 || stake<=0 || payout<0 ||
-       !Number.isFinite(balance+stake+payout)){
-      out.textContent="تحقق من الأرقام المدخلة.";
-      return;
-    }
-    const profit=stake*payout/100;
-    const percent=stake/balance*100;
-    out.innerHTML=
-      "الخسارة المحتملة: "+stake.toFixed(2)+
-      "<br>الربح الصافي المحتمل: "+profit.toFixed(2)+
-      "<br>نسبة الرصيد المعرضة للخطر: "+percent.toFixed(2)+"%";
-  });
-
-  let trades=[];
-  try {
-    trades=JSON.parse(localStorage.getItem("malikEliteTrades")||"[]");
-    if(!Array.isArray(trades)) trades=[];
-  } catch(e){ trades=[]; }
-
-  function save(){
-    try {
-      localStorage.setItem("malikEliteTrades",JSON.stringify(trades));
-    } catch(e){}
-    render();
-  }
-
-  function render(){
-    const wins=trades.filter(t=>t.outcome==="win").length;
-    const losses=trades.length-wins;
-    $("v2-total").textContent=trades.length;
-    $("v2-wins").textContent=wins;
-    $("v2-losses").textContent=losses;
-    $("v2-rate").textContent=
-      (trades.length?wins/trades.length*100:0).toFixed(1)+"%";
-
-    const body=$("v2-history");
-    body.replaceChildren();
-
-    trades.forEach((t,i)=>{
-      const tr=document.createElement("tr");
-      [t.market,t.type,String(t.amount),t.outcome==="win"?"ربح":"خسارة"]
-        .forEach(value=>{
-          const td=document.createElement("td");
-          td.textContent=value;
-          tr.appendChild(td);
-        });
-      const td=document.createElement("td");
-      const btn=document.createElement("button");
-      btn.className="v2-delete";
-      btn.textContent="×";
-      btn.addEventListener("click",()=>{
-        trades.splice(i,1);save();
-      });
-      td.appendChild(btn);
-      tr.appendChild(td);
-      body.appendChild(tr);
-    });
-  }
-
-  $("v2-add").addEventListener("click",()=>{
-    const amount=Number($("v2-amount").value);
-    if(!Number.isFinite(amount)||amount<=0){
-      alert("أدخل مبلغاً صحيحاً");return;
-    }
-    trades.unshift({
-      market:$("v2-market").value,
-      type:$("v2-type").value,
-      amount:amount,
-      outcome:$("v2-outcome").value
-    });
-    $("v2-amount").value="";
-    save();
-  });
-
-  $("v2-clear").addEventListener("click",()=>{
-    if(confirm("هل تريد حذف كل الصفقات؟")){
-      trades=[];save();
-    }
-  });
-
-  const SpeechRecognition=
-    window.SpeechRecognition||window.webkitSpeechRecognition;
-  let recognition=null;
-
-  $("v2-speak").addEventListener("click",()=>{
-    if(!SpeechRecognition){
-      $("v2-voice-result").textContent=
-        "المتصفح لا يدعم التعرف على الصوت. جرّب Chrome.";
-      return;
-    }
-    recognition=new SpeechRecognition();
-    recognition.lang="ar-TN";
-    recognition.onresult=e=>{
-      $("v2-voice-result").textContent=
-        e.results[0][0].transcript;
-    };
-    recognition.onerror=()=>{
-      $("v2-voice-result").textContent="لم يتم التعرف على الصوت.";
-    };
-    recognition.start();
-    $("v2-voice-result").textContent="أستمع إليك...";
-  });
-
-  $("v2-read").addEventListener("click",()=>{
-    const text=$("v2-voice-result").textContent;
-    if(!("speechSynthesis" in window)){
-      alert("القراءة الصوتية غير مدعومة في هذا المتصفح.");
-      return;
-    }
-    speechSynthesis.cancel();
-    const utterance=new SpeechSynthesisUtterance(text);
-    utterance.lang="ar";
-    speechSynthesis.speak(utterance);
-  });
-
-  render();
-})();
-</script>
-
-<!-- MALIK AYARI VIP GOLD DESIGN -->
-<style>
-body{
- background:
- radial-gradient(ellipse at 10% 10%,#49351455,transparent 40%),
- radial-gradient(ellipse at 90% 80%,#004c6555,transparent 40%),
- #050609 !important;
- background-size:200% 200%;
- animation:vipBackground 15s ease infinite;
-}
-@keyframes vipBackground{
- 0%,100%{background-position:0 0}
- 50%{background-position:100% 100%}
-}
-.header,.section,#malik-v2,.ultimate-terminal,.elite-dashboard{
- border:1px solid #d5ad4c !important;
- box-shadow:0 0 15px #d5ad4c22,0 0 35px #00d9ff0c;
- transition:.4s;
-}
-.header:hover,.section:hover{
- box-shadow:0 0 25px #ffd70044,0 0 35px #00d9ff22;
-}
-.brand,.footer strong,.elite-title{
- animation:goldGlow 3s ease-in-out infinite alternate;
-}
-@keyframes goldGlow{
- from{text-shadow:0 0 5px #ffd70055}
- to{text-shadow:0 0 22px #ffd700,0 0 35px #00d9ff66}
-}
-button{
- transition:all .3s ease !important;
- position:relative;
- overflow:hidden;
-}
-button:hover{
- transform:translateY(-3px) scale(1.015);
- box-shadow:0 0 20px #ffd70077;
- filter:brightness(1.2);
-}
-button:active{transform:scale(.96)}
-input:focus,select:focus{
- border-color:#00d9ff !important;
- box-shadow:0 0 15px #00d9ff55 !important;
-}
-.metric,.px-box,.v2-card,.elite-card{
- backdrop-filter:blur(12px);
- transition:.3s;
-}
-.metric:hover,.px-box:hover,.elite-card:hover{
- transform:translateY(-3px);
- border-color:#00d9ff;
- box-shadow:0 0 18px #00d9ff33;
-}
-.vip-light{
- height:3px;
- margin:18px 0;
- border-radius:10px;
- background:linear-gradient(90deg,#ffd700,#00d9ff,#a855f7,#ffd700);
- background-size:300% 100%;
- animation:vipLine 5s linear infinite;
-}
-@keyframes vipLine{
- to{background-position:300% 0}
-}
-.vip-decoration{
- position:fixed;
- top:0;left:0;
- width:100%;
- height:100%;
- z-index:0;
- pointer-events:none;
- opacity:.22;
-}
-.container,main,#malik-v2,.ultimate-terminal,.elite-dashboard{
- position:relative;
- z-index:1;
-}
-.vip-corner{
- position:fixed;
- bottom:15px;
- left:12px;
- z-index:5;
- background:#17130b;
- border:1px solid #d5ad4c;
- color:#ffdf91;
- border-radius:30px;
- padding:9px 14px;
- font-size:11px;
- box-shadow:0 0 15px #ffd70044;
- pointer-events:none;
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
- animation:none !important;
- transition:none !important;
- }
-}
-</style>
-
-<div class="vip-light"></div>
-<div class="vip-corner">👑 MALIK AYARI VIP</div>
-
-<canvas id="vipGoldParticles" class="vip-decoration"></canvas>
-
-<script>
-(()=>{
- const canvas=document.getElementById("vipGoldParticles");
- if(!canvas)return;
- const ctx=canvas.getContext("2d");
- if(!ctx)return;
-
- let w=0,h=0,particles=[];
- const reduced=window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
- ).matches;
-
- function resize(){
-  const dpr=Math.min(devicePixelRatio||1,2);
-  w=innerWidth;h=innerHeight;
-  canvas.width=w*dpr;
-  canvas.height=h*dpr;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  particles=Array.from({length:Math.min(55,Math.floor(w/9))},()=>({
-   x:Math.random()*w,
-   y:Math.random()*h,
-   r:Math.random()*2+0.5,
-   speed:Math.random()*.45+.12,
-   alpha:Math.random()*.6+.2
-  }));
- }
-
- function draw(){
-  ctx.clearRect(0,0,w,h);
-  particles.forEach(p=>{
-   ctx.beginPath();
-   ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-   ctx.fillStyle="rgba(255,211,100,"+p.alpha+")";
-   ctx.shadowBlur=12;
-   ctx.shadowColor="#ffd700";
-   ctx.fill();
-   if(!reduced){
-    p.y-=p.speed;
-    if(p.y<0){p.y=h;p.x=Math.random()*w}
-   }
-  });
-  ctx.shadowBlur=0;
-  if(!reduced)requestAnimationFrame(draw);
- }
- addEventListener("resize",resize);
- resize();
- draw();
-})();
-</script>
-<!-- END MALIK AYARI VIP DESIGN -->
-
-<!-- MALIK AYARI - TRADING WORLD -->
-<style>
-.trading-world{
- direction:rtl;
- color:#fff;
- margin:25px auto;
- max-width:1000px;
- font-family:Arial,sans-serif;
-}
-.tw-title{
- text-align:center;
- color:#ffda77;
- font-size:25px;
- text-shadow:0 0 18px #ffc84a;
- margin:25px 0;
-}
-.tw-subtitle{
- text-align:center;
- color:#aaa;
- margin-bottom:20px;
-}
-.tw-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:13px;
-}
-.tw-card{
- background:linear-gradient(145deg,#211b10,#0d111b);
- border:1px solid #b89143;
- border-radius:15px;
- padding:16px;
- text-align:center;
- box-shadow:0 0 15px #e8bd5918;
- transition:.3s;
-}
-.tw-card:hover{
- transform:translateY(-5px);
- box-shadow:0 0 22px #e8bd5966;
-}
-.tw-icon{font-size:29px;margin-bottom:8px}
-.tw-card h3{color:#ffda77;font-size:15px}
-.tw-card p{color:#bbb;font-size:12px;line-height:1.7}
-.tw-table{
- width:100%;
- border-collapse:collapse;
- margin-top:12px;
- background:#11151e;
- border-radius:12px;
- overflow:hidden;
-}
-.tw-table th,.tw-table td{
- border:1px solid #40351e;
- padding:12px 7px;
- text-align:center;
- font-size:13px;
-}
-.tw-table th{color:#ffda77;background:#20190d}
-.tw-table td{color:#ddd}
-.tw-note{
- color:#aaa;
- font-size:12px;
- line-height:1.8;
- margin-top:12px;
-}
-.tw-gallery{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-.tw-photo{
- position:relative;
- overflow:hidden;
- border-radius:15px;
- border:1px solid #b89143;
- min-height:145px;
- background:#111;
-}
-.tw-photo img{
- width:100%;
- height:175px;
- object-fit:cover;
- display:block;
- transition:.5s;
-}
-.tw-photo:hover img{transform:scale(1.08)}
-.tw-photo span{
- position:absolute;
- bottom:0;right:0;left:0;
- padding:12px;
- color:#ffe09a;
- background:linear-gradient(transparent,#000e);
- font-weight:bold;
-}
-.tw-heading{
- color:#ffda77;
- margin:28px 0 14px;
- font-size:19px;
-}
-.tw-platform{
- background:#141923;
- border:1px solid #604b27;
- padding:13px;
- border-radius:12px;
- margin-bottom:10px;
-}
-.tw-platform strong{color:#ffda77}
-.tw-platform p{color:#bbb;font-size:12px;line-height:1.7}
-@media(max-width:480px){
- .tw-gallery{grid-template-columns:1fr}
- .tw-title{font-size:21px}
-}
-</style>
-
-<section class="trading-world">
- <h2 class="tw-title">👑 MALIK AYARI TRADING WORLD</h2>
- <p class="tw-subtitle">عالم الأسواق والعملات والتداول الاحترافي</p>
-
- <h3 class="tw-heading">💱 أشهر رموز التداول</h3>
- <div class="tw-grid">
-  <div class="tw-card"><div class="tw-icon">🥇</div><h3>XAU/USD</h3><p>الذهب مقابل الدولار</p></div>
-  <div class="tw-card"><div class="tw-icon">💶</div><h3>EUR/USD</h3><p>اليورو مقابل الدولار</p></div>
-  <div class="tw-card"><div class="tw-icon">💷</div><h3>GBP/USD</h3><p>الجنيه مقابل الدولار</p></div>
-  <div class="tw-card"><div class="tw-icon">💴</div><h3>USD/JPY</h3><p>الدولار مقابل الين</p></div>
-  <div class="tw-card"><div class="tw-icon">₿</div><h3>BTC/USD</h3><p>البيتكوين مقابل الدولار</p></div>
-  <div class="tw-card"><div class="tw-icon">Ξ</div><h3>ETH/USD</h3><p>الإيثيريوم مقابل الدولار</p></div>
- </div>
-
- <h3 class="tw-heading">🕒 جلسات التداول العالمية</h3>
- <table class="tw-table">
-  <tr><th>الجلسة</th><th>التوقيت التقريبي بتونس</th></tr>
-  <tr><td>آسيا / طوكيو</td><td>01:00 – 10:00</td></tr>
-  <tr><td>لندن</td><td>08:00 – 17:00</td></tr>
-  <tr><td>نيويورك</td><td>13:00 – 22:00</td></tr>
-  <tr><td>تداخل لندن ونيويورك</td><td>13:00 – 17:00</td></tr>
- </table>
- <p class="tw-note">الأوقات تقريبية وتتغير حسب التوقيت الصيفي في البلدان الأخرى. نشاط السوق لا يعني ضمان الربح، وسوق OTC له ظروف مختلفة.</p>
-
- <h3 class="tw-heading">🏦 منصات التداول والتحليل</h3>
- <div class="tw-platform">
-  <strong>POCKET OPTION</strong>
-  <p>منصة تداول الخيارات الرقمية. تحقق من شروط التداول والمخاطر قبل استعمالها.</p>
-  <a href="https://pocketoption.com/" target="_blank" rel="noopener" style="color:#ffd76a">زيارة المنصة ↗</a>
- </div>
- <div class="tw-platform">
-  <strong>METATRADER 5</strong>
-  <p>منصة لمتابعة الرسوم البيانية وتنفيذ صفقات الفوركس والأصول المتاحة لدى الوسيط.</p>
-  <a href="https://www.metatrader5.com/" target="_blank" rel="noopener" style="color:#ffd76a">زيارة الموقع ↗</a>
- </div>
- <div class="tw-platform">
-  <strong>TRADINGVIEW</strong>
-  <p>رسوم بيانية وأدوات تحليل فني ومؤشرات للأسواق.</p>
-  <a href="https://www.tradingview.com/" target="_blank" rel="noopener" style="color:#ffd76a">زيارة الموقع ↗</a>
- </div>
-
- <h3 class="tw-heading">💎 عالم الذهب والعملات والثراء</h3>
- <div class="tw-gallery">
-  <div class="tw-photo">
-   <img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?w=700" alt="ذهب وسبائك ذهبية" loading="lazy">
-   <span>🥇 GOLD MARKET</span>
-  </div>
-  <div class="tw-photo">
-   <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=700" alt="عملة بيتكوين" loading="lazy">
-   <span>₿ CRYPTO WORLD</span>
-  </div>
-  <div class="tw-photo">
-   <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=700" alt="أموال نقدية" loading="lazy">
-   <span>💵 MONEY WORLD</span>
-  </div>
-  <div class="tw-photo">
-   <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=700" alt="تقنيات العملات الرقمية" loading="lazy">
-   <span>🚀 DIGITAL FINANCE</span>
-  </div>
- </div>
- <p class="tw-note">MALIK AYARI GOLD TRADING AI — المعرفة والانضباط وإدارة المخاطر قبل كل صفقة.</p>
-</section>
-<!-- END TRADING WORLD -->
-
-<style>
-/* MALIK AYARI B13 BRAND */
-.b13-brand{
- text-align:center;
- margin:22px auto;
- padding:18px 8px;
- font-family:Arial,sans-serif;
-}
-.b13-name{
- font-size:clamp(25px,6vw,42px);
- font-weight:900;
- letter-spacing:1px;
- background:linear-gradient(90deg,
- #ffd700,#00e5ff,#b76cff,#ff5577,#ffd700);
- background-size:300% 300%;
- color:transparent;
- background-clip:text;
- -webkit-background-clip:text;
- animation:b13Colors 6s linear infinite;
- filter:drop-shadow(0 0 12px #e8bd59aa);
-}
-.b13-sub{
- color:#ddd;
- font-size:12px;
- letter-spacing:4px;
- margin-top:9px;
-}
-@keyframes b13Colors{
- 0%{background-position:0% 50%}
- 100%{background-position:300% 50%}
-}
-.b13-glow{
- height:3px;
- max-width:320px;
- margin:15px auto;
- background:linear-gradient(90deg,
- transparent,#ffd700,#00e5ff,#b76cff,transparent);
- background-size:200% 100%;
- animation:b13Colors 4s linear infinite;
-}
-</style>
-
-<div class="b13-brand">
- <div class="b13-name">👑 MALIK AYARI B13</div>
- <div class="b13-glow"></div>
- <div class="b13-sub">GOLD TRADING AI • ELITE WORLD</div>
-</div>
-
-<!-- MALIK AYARI B13 - ELITE DESIGN -->
-<style>
-#b13-world{
- direction:rtl;
- color:white;
- font-family:Arial,sans-serif;
- padding:15px;
- max-width:1100px;
- margin:auto;
- position:relative;
- overflow:hidden;
- background:
- radial-gradient(circle at 50% 25%,#064b8270,transparent 45%),
- radial-gradient(circle at 10% 60%,#a36a1235,transparent 35%),
- #050711;
- border:1px solid #b88b35;
- border-radius:20px;
- box-shadow:0 0 35px #d5a53b33;
-}
-#b13-world *{box-sizing:border-box}
-.b13-hero{
- text-align:center;
- padding:28px 5px;
- position:relative;
-}
-.b13-crown{
- font-size:45px;
- filter:drop-shadow(0 0 15px gold);
-}
-.b13-logo{
- font-size:clamp(26px,6vw,45px);
- font-weight:1000;
- background:linear-gradient(90deg,#fff0a5,#ffb900,#00d9ff,#bd79ff,#fff0a5);
- background-size:300% 100%;
- color:transparent;
- background-clip:text;
- -webkit-background-clip:text;
- animation:b13rainbow 7s linear infinite;
- text-shadow:0 0 20px #ffcf4b33;
-}
-.b13-subtitle{
- color:#e9d49b;
- letter-spacing:3px;
- font-size:12px;
- margin-top:10px;
-}
-.b13-line{
- height:3px;
- max-width:500px;
- margin:20px auto;
- background:linear-gradient(90deg,transparent,gold,#00d9ff,#a855f7,transparent);
- background-size:200% 100%;
- animation:b13rainbow 5s linear infinite;
-}
-.b13-world-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:9px;
- margin:15px 0 22px;
-}
-.b13-world-nav span{
- padding:10px 13px;
- border:1px solid #b88b35;
- border-radius:20px;
- background:#111827;
- color:#ffdc82;
- font-size:12px;
-}
-.b13-art{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
- margin:15px 0;
-}
-.b13-art-card{
- min-height:130px;
- border:1px solid #bd963f;
- border-radius:15px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- text-align:center;
- padding:12px 5px;
- background:linear-gradient(145deg,#20202a,#080c17);
- box-shadow:inset 0 0 20px #e9b94b12,0 0 12px #00bfff15;
- transition:.3s;
-}
-.b13-art-card:hover{
- transform:translateY(-5px);
- box-shadow:0 0 22px #00cfff66;
-}
-.b13-art-card .emoji{
- font-size:43px;
- filter:drop-shadow(0 0 12px #ffce54);
-}
-.b13-art-card strong{
- color:#ffdc82;
- font-size:13px;
- margin-top:9px;
-}
-.b13-section-title{
- color:#ffdc82;
- font-size:19px;
- margin:28px 0 14px;
- text-shadow:0 0 12px #d9a63266;
-}
-.b13-markets{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
-}
-.b13-market{
- padding:14px 5px;
- text-align:center;
- background:#111a2a;
- border:1px solid #5c512f;
- border-radius:12px;
-}
-.b13-market b{color:#ffd76a;font-size:14px}
-.b13-market p{color:#aaa;font-size:12px;margin:7px 0 0}
-.b13-session-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
-}
-.b13-session{
- text-align:center;
- padding:15px 5px;
- background:linear-gradient(145deg,#14243b,#111018);
- border:1px solid #287eaa;
- border-radius:12px;
-}
-.b13-session strong{color:#65dfff}
-.b13-session p{font-size:12px;color:#ddd}
-.b13-platforms{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
-}
-.b13-platform{
- text-align:center;
- padding:15px 5px;
- background:#171722;
- border:1px solid #a17b34;
- border-radius:12px;
-}
-.b13-platform a{
- color:#ffda77;
- text-decoration:none;
- font-weight:bold;
- font-size:13px;
-}
-.b13-platform p{font-size:11px;color:#aaa;line-height:1.6}
-.b13-gallery{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.b13-picture{
- position:relative;
- overflow:hidden;
- border:1px solid #b88b35;
- border-radius:14px;
- background:#111;
-}
-.b13-picture img{
- display:block;
- width:100%;
- height:175px;
- object-fit:cover;
- transition:.5s;
-}
-.b13-picture:hover img{transform:scale(1.08)}
-.b13-picture span{
- position:absolute;
- bottom:0;right:0;left:0;
- padding:12px;
- background:linear-gradient(transparent,#000);
- color:#ffe19a;
- font-weight:bold;
- font-size:13px;
-}
-.b13-footer{
- text-align:center;
- color:#e8c66e;
- padding:25px 5px 10px;
- font-size:12px;
- line-height:2;
-}
-@keyframes b13rainbow{
- to{background-position:300% 0}
-}
-@media(max-width:550px){
- .b13-art{grid-template-columns:repeat(2,1fr)}
- .b13-markets{grid-template-columns:repeat(2,1fr)}
- .b13-session-grid{grid-template-columns:1fr}
- .b13-platforms{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){
- #b13-world *,#b13-world *::before{
- animation:none!important;
- transition:none!important;
- }
-}
-</style>
-
-<section id="b13-world">
-
- <header class="b13-hero">
-  <div class="b13-crown">👑</div>
-  <div class="b13-logo">MALIK AYARI B13</div>
-  <div class="b13-subtitle">GOLD TRADING AI</div>
-  <div class="b13-line"></div>
-  <p style="color:#ddd">🌍 ELITE TRADING EXPERIENCE 🌍</p>
-  <p style="color:#c6b47f;font-size:12px">
-   عالم الأسواق والذهب والعملات الرقمية
-  </p>
- </header>
-
- <nav class="b13-world-nav">
-  <span>🏠 الرئيسية</span>
-  <span>📈 الأسواق</span>
-  <span>🥇 الذهب</span>
-  <span>₿ العملات الرقمية</span>
-  <span>👑 VIP</span>
- </nav>
-
- <h3 class="b13-section-title">🌎 عالم التداول العالمي</h3>
- <div class="b13-art">
-  <div class="b13-art-card">
-   <div class="emoji">🐂</div>
-   <strong>BULL MARKET</strong>
-  </div>
-  <div class="b13-art-card">
-   <div class="emoji">🐻</div>
-   <strong>BEAR MARKET</strong>
-  </div>
-  <div class="b13-art-card">
-   <div class="emoji">🌐</div>
-   <strong>GLOBAL MARKETS</strong>
-  </div>
-  <div class="b13-art-card">
-   <div class="emoji">💎</div>
-   <strong>VIP TRADING</strong>
-  </div>
-  <div class="b13-art-card">
-   <div class="emoji">₿</div>
-   <strong>CRYPTO WORLD</strong>
-  </div>
-  <div class="b13-art-card">
-   <div class="emoji">📊</div>
-   <strong>PRO CHARTS</strong>
-  </div>
- </div>
-
- <h3 class="b13-section-title">💱 أشهر رموز الأسواق</h3>
- <div class="b13-markets">
-  <div class="b13-market"><b>🥇 XAU/USD</b><p>الذهب</p></div>
-  <div class="b13-market"><b>💶 EUR/USD</b><p>اليورو</p></div>
-  <div class="b13-market"><b>💷 GBP/USD</b><p>الجنيه الإسترليني</p></div>
-  <div class="b13-market"><b>💴 USD/JPY</b><p>الين الياباني</p></div>
-  <div class="b13-market"><b>₿ BTC/USD</b><p>البيتكوين</p></div>
-  <div class="b13-market"><b>Ξ ETH/USD</b><p>الإيثيريوم</p></div>
- </div>
-
- <h3 class="b13-section-title">🕒 جلسات الأسواق العالمية</h3>
- <div class="b13-session-grid">
-  <div class="b13-session">
-   <strong>🌏 ASIA</strong>
-   <p>01:00 – 10:00</p>
-   <small>بتوقيت تونس تقريباً</small>
-  </div>
-  <div class="b13-session">
-   <strong>🇬🇧 LONDON</strong>
-   <p>08:00 – 17:00</p>
-   <small>بتوقيت تونس تقريباً</small>
-  </div>
-  <div class="b13-session">
-   <strong>🇺🇸 NEW YORK</strong>
-   <p>13:00 – 22:00</p>
-   <small>بتوقيت تونس تقريباً</small>
-  </div>
- </div>
-
- <h3 class="b13-section-title">🏦 منصات التداول والتحليل</h3>
- <div class="b13-platforms">
-  <div class="b13-platform">
-   <div style="font-size:30px">🔵</div>
-   <a href="https://pocketoption.com/" target="_blank" rel="noopener">POCKET OPTION ↗</a>
-   <p>منصة الخيارات الرقمية</p>
-  </div>
-  <div class="b13-platform">
-   <div style="font-size:30px">📊</div>
-   <a href="https://www.metatrader5.com/" target="_blank" rel="noopener">METATRADER 5 ↗</a>
-   <p>منصة التداول والتحليل</p>
-  </div>
-  <div class="b13-platform">
-   <div style="font-size:30px">📈</div>
-   <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TRADINGVIEW ↗</a>
-   <p>الرسوم والمؤشرات الفنية</p>
-  </div>
- </div>
-
- <h3 class="b13-section-title">💰 صور عالم المال والثراء</h3>
- <div class="b13-gallery">
-  <div class="b13-picture">
-   <img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?w=700" loading="lazy" alt="سبائك ذهب">
-   <span>🥇 GOLD EMPIRE</span>
-  </div>
-  <div class="b13-picture">
-   <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=700" loading="lazy" alt="بيتكوين">
-   <span>₿ CRYPTO EMPIRE</span>
-  </div>
-  <div class="b13-picture">
-   <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=700" loading="lazy" alt="أموال">
-   <span>💵 MONEY WORLD</span>
-  </div>
-  <div class="b13-picture">
-   <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=700" loading="lazy" alt="عالم العملات الرقمية">
-   <span>🚀 DIGITAL FUTURE</span>
-  </div>
- </div>
-
- <div class="b13-footer">
-  👑 MALIK AYARI B13
-  <br>GOLD TRADING AI
-  <br>✨ DISCIPLINE • KNOWLEDGE • EXPERIENCE ✨
- </div>
-</section>
-<!-- END MALIK AYARI B13 DESIGN -->
-
 </body>
 </html>
